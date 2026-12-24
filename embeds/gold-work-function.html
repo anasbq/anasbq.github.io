@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دالة الشغل للذهب في ثلاث حالات: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف تتغير دالة الشغل للذهب بحسب حالة السطح: في الهواء، نظيف في فراغ فائق، وبعد القصف بأيونات الأرغون (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/gold-work-function.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: دالة الشغل للذهب في ثلاث حالات (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-gold-work-function" dir="rtl" lang="ar">
+<style>
+#fe-gold-work-function{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-gold-work-function *,#fe-gold-work-function *::before,#fe-gold-work-function *::after{box-sizing:border-box;font-family:inherit}
+#fe-gold-work-function .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-gold-work-function h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-gold-work-function p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-gold-work-function sub{font-size:.75em;line-height:0}
+#fe-gold-work-function .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-gold-work-function .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-gold-work-function .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-gold-work-function .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-gold-work-function .chip:hover{border-color:var(--accent)}
+#fe-gold-work-function .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-gold-work-function .chip:focus-visible,#fe-gold-work-function input:focus-visible,#fe-gold-work-function button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-gold-work-function .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-gold-work-function .ctl label{margin:0}
+#fe-gold-work-function .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-gold-work-function input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-gold-work-function .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-gold-work-function .chk input{margin:0}
+#fe-gold-work-function .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-gold-work-function .stage svg text{font-family:inherit}
+#fe-gold-work-function .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-gold-work-function .tm{font-size:12px;fill:var(--muted)}
+#fe-gold-work-function .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-gold-work-function .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-gold-work-function .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-gold-work-function .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-gold-work-function .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-gold-work-function .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-gold-work-function .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-gold-work-function .grid2 .chip{border-radius:10px;text-align:center}
+#fe-gold-work-function .gm{margin:.4rem 0 0}
+#fe-gold-work-function .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-gold-work-function .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-gold-work-function .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-gold-work-function .bar.on,#fe-gold-work-function .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-gold-work-function .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-gold-work-function .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-gold-work-function table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-gold-work-function .tt th,#fe-gold-work-function .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-gold-work-function .tt th:first-child,#fe-gold-work-function .tt td:first-child{text-align:right}
+#fe-gold-work-function .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-gold-work-function .tt .sel{background:var(--soft)}
+#fe-gold-work-function .tt .y{color:var(--accent);font-weight:800}#fe-gold-work-function .tt .p{color:var(--accent2);font-weight:800}#fe-gold-work-function .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-gold-work-function{font-size:15px}#fe-gold-work-function .ctl{grid-template-columns:1fr 66px}#fe-gold-work-function .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-gold-work-function-gm-t">
+  <h3 id="fe-gold-work-function-gm-t">دالة الشغل للذهب في ثلاث حالات</h3>
+  <p class="hint">اضغط على كل شريط لتعرف في أي ظروف قيست القيمة</p>
+  <div class="fe-gold-work-function-gm" id="fe-gold-work-function-gm"></div>
+  <p class="expl" id="fe-gold-work-function-gm-ex" aria-live="polite">اختر حالة من الحالات الثلاث.</p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-gold-work-function');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2), f1=v=>(+v).toFixed(1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// vertical double arrow between ya<yb
+function va(x,ya,yb,c,w){
+  w=w||2;
+  const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+(function(){
+  const lo=4.2,hi=5.6;
+  const d=[
+    {k:'ambient',t:'في الهواء المحيط',a:4.4,b:4.7,c:'var(--accent2)',
+     x:'ذهب تُرك في الهواء: سطحه مغطى بملوثات وجزيئات ملتصقة. هذه الأشياء تضغط الذيل الإلكتروني المتسرّب وتُنزل WF، وسنرى الآلية بعد قليل.'},
+    {k:'uhv',t:'نظيف ومرتّب ذرياً داخل فراغ فائق',a:5.0,b:5.1,c:'var(--accent)',
+     x:'سطح نظيف ومرتّب ذرياً تحت فراغ فائق (UHV): هذا ما نعدّه عادةً قيمة السطح النظيف.'},
+    {k:'sput',t:'بعد التنظيف بقصف أيونات الأرغون',a:5.3,b:5.4,c:'var(--blue)',
+     x:'بعد التنظيف بقصف أيونات الأرغون (Sputtering) ترتفع القيمة أكثر. الورقة تكتفي بذكر الرقم، والدرس العام: حالة السطح وتاريخ تحضيره يغيّران النتيجة.'}
+  ];
+  const root=$('fe-gold-work-function-gm'),ex=$('fe-gold-work-function-gm-ex');
+  const pos=v=>((v-lo)/(hi-lo)*100);
+  root.innerHTML=d.map(o=>`<div class="lab">${o.t}</div><div class="track"><button class="bar" data-k="${o.k}" style="left:${pos(o.a)}%;width:${pos(o.b)-pos(o.a)}%;min-width:76px;background:${o.c}" aria-label="${o.t}: ${o.a} إلى ${o.b} إلكترون فولت">${o.a}–${o.b}</button></div>`).join('')+
+   `<div class="axis">${[4.4,4.6,4.8,5.0,5.2,5.4].map(v=>`<i style="left:${pos(v)}%">${v}</i>`).join('')}</div><div class="hint" style="text-align:center;margin:0">WF (eV)</div>`;
+  root.querySelectorAll('.bar').forEach(b=>b.addEventListener('click',()=>{
+    const o=d.find(z=>z.k===b.dataset.k);
+    root.querySelectorAll('.bar').forEach(x=>x.classList.toggle('on',x===b));
+    ex.textContent=o.x;
+  }));
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: دالة الشغل للذهب في ثلاث حالات ===== -->
+
+</body>
+</html>

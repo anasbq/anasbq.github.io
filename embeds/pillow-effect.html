@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تأثير الوسادة: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف تضغط الجزيئات الملتصقة بسطح المعدن الذيل الإلكتروني فتخفض دالة الشغل (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/pillow-effect.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: تأثير الوسادة (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-pillow-effect" dir="rtl" lang="ar">
+<style>
+#fe-pillow-effect{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-pillow-effect *,#fe-pillow-effect *::before,#fe-pillow-effect *::after{box-sizing:border-box;font-family:inherit}
+#fe-pillow-effect .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-pillow-effect h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-pillow-effect p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-pillow-effect sub{font-size:.75em;line-height:0}
+#fe-pillow-effect .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-pillow-effect .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-pillow-effect .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-pillow-effect .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-pillow-effect .chip:hover{border-color:var(--accent)}
+#fe-pillow-effect .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-pillow-effect .chip:focus-visible,#fe-pillow-effect input:focus-visible,#fe-pillow-effect button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-pillow-effect .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-pillow-effect .ctl label{margin:0}
+#fe-pillow-effect .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-pillow-effect input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-pillow-effect .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-pillow-effect .chk input{margin:0}
+#fe-pillow-effect .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-pillow-effect .stage svg text{font-family:inherit}
+#fe-pillow-effect .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-pillow-effect .tm{font-size:12px;fill:var(--muted)}
+#fe-pillow-effect .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-pillow-effect .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-pillow-effect .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-pillow-effect .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-pillow-effect .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-pillow-effect .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-pillow-effect .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-pillow-effect .grid2 .chip{border-radius:10px;text-align:center}
+#fe-pillow-effect .gm{margin:.4rem 0 0}
+#fe-pillow-effect .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-pillow-effect .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-pillow-effect .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-pillow-effect .bar.on,#fe-pillow-effect .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-pillow-effect .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-pillow-effect .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-pillow-effect table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-pillow-effect .tt th,#fe-pillow-effect .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-pillow-effect .tt th:first-child,#fe-pillow-effect .tt td:first-child{text-align:right}
+#fe-pillow-effect .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-pillow-effect .tt .sel{background:var(--soft)}
+#fe-pillow-effect .tt .y{color:var(--accent);font-weight:800}#fe-pillow-effect .tt .p{color:var(--accent2);font-weight:800}#fe-pillow-effect .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-pillow-effect{font-size:15px}#fe-pillow-effect .ctl{grid-template-columns:1fr 66px}#fe-pillow-effect .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-pillow-effect-w3-t">
+  <h3 id="fe-pillow-effect-w3-t">تأثير الوسادة: الجزيئات تضغط الذيل الإلكتروني</h3>
+  <p class="hint">زِد كثافة الجزيئات الملتصقة بسطح الذهب وراقب الذيل الأزرق ودالة الشغل</p>
+  <div class="ctl"><label for="fe-pillow-effect-w3c">تغطية السطح بالجزيئات</label><input id="fe-pillow-effect-w3c" type="range" min="0" max="100" step="1" value="0"><output id="fe-pillow-effect-w3cO"></output></div>
+  <div class="stage"><svg id="fe-pillow-effect-w3svg" viewBox="0 0 680 310" role="img" aria-label="سطح ذهب يغطيه عدد متزايد من الجزيئات ويتقلص الذيل الإلكتروني فوقه"></svg></div>
+  <div class="stats" id="fe-pillow-effect-w3stats"></div>
+  <p class="expl" id="fe-pillow-effect-w3ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-pillow-effect');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2), f1=v=>(+v).toFixed(1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// vertical double arrow between ya<yb
+function va(x,ya,yb,c,w){
+  w=w||2;
+  const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+(function(){
+  const svg=$('fe-pillow-effect-w3svg'),sl=$('fe-pillow-effect-w3c');
+  const defs=`<defs><linearGradient id="fe-pillow-effect-tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--blue);stop-opacity:0"/><stop offset="1" style="stop-color:var(--blue);stop-opacity:.6"/></linearGradient></defs>`;
+  function render(){
+    const c=+sl.value/100,wf=5.05-.75*c;
+    const T=75*(1-.55*c);
+    let pts='';for(let x=0;x<=440;x+=8){pts+=`${x},${(235-T*(.85+.15*Math.sin(x/19))).toFixed(1)} `;}
+    let h=defs+`<polygon points="0,235 ${pts}440,235" fill="url(#fe-pillow-effect-tail)"/>`;
+    h+=`<rect x="0" y="235" width="440" height="75" style="fill:var(--soft)"/>`;
+    for(let i=0;i<10;i++){h+=`<circle cx="${22+i*44}" cy="254" r="11" style="fill:var(--accent2);fill-opacity:.9"/><circle cx="${44+i*44}" cy="288" r="11" style="fill:var(--accent2);fill-opacity:.9"/>`;}
+    const n=Math.round(c*10);
+    for(let i=0;i<n;i++){const x=22+i*44;h+=`<circle cx="${x}" cy="209" r="14" style="fill:var(--purple);fill-opacity:.9"/>`;}
+    h+=`<text x="220" y="26" text-anchor="middle" class="tm">الذيل الإلكتروني المتسرّب فوق سطح الذهب</text>`;
+    // right panel
+    const yEF=215,yE=yEF-wf*30,y0=yEF-5.05*30;
+    h+=`<line x1="480" x2="670" y1="${yEF}" y2="${yEF}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 4"/><text x="484" y="${yEF+16}" class="t" style="fill:var(--accent)">E<tspan dy="4" font-size="10">F</tspan></text>`;
+    if(c>0.01) h+=`<line x1="480" x2="670" y1="${y0}" y2="${y0}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 4"/>`;
+    h+=`<line x1="480" x2="670" y1="${yE}" y2="${yE}" stroke="var(--fg)" stroke-width="2.5"/><text x="672" y="${yE-6}" text-anchor="end" class="t">E<tspan dy="4" font-size="10">VAC</tspan></text>`;
+    h+=va(600,yE,yEF,'var(--accent)',2.5)+`<text x="590" y="${(yE+yEF)/2+4}" text-anchor="end" class="t halo">WF</text>`;
+    svg.innerHTML=h;
+    stats($('fe-pillow-effect-w3stats'),[['WF (eV)',f2(wf)],['الانخفاض',c>0.005?'−'+f2(5.05-wf)+' eV':'0.00 eV'],['عند التغطية الكاملة','−0.5 إلى −1 eV']]);
+    $('fe-pillow-effect-w3cO').textContent=Math.round(c*100)+'%';
+    $('fe-pillow-effect-w3ex').textContent=c<.02?'سطح ذهب نظيف (WF ≈ 5.05 eV من المجال 5.0–5.1). الذيل الإلكتروني ممتد، وثنائي القطب السطحي كامل.':
+      'القياس يقول: WF انخفضت. التفسير المتسرّع: انتقال شحنة وتكوّن ثنائي قطب عند الواجهة. لكن جزءاً من الانخفاض على الأقل سببه أن الجزيئات ضغطت الذيل الإلكتروني فأضعفت ثنائي القطب الأصلي للمعدن. (الرسم يستخدم انخفاضاً توضيحياً قدره 0.75 eV عند التغطية الكاملة، وسط المجال 0.5–1 eV.)';
+  }
+  sl.addEventListener('input',render);render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: تأثير الوسادة ===== -->
+
+</body>
+</html>

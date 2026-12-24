@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاه الجزيئات وطاقة التأين: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف يغيّر اتجاه الجزيئات (واقفة أو مضطجعة) مستوى الفراغ وطاقة التأين في الأفلام العضوية (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/molecular-orientation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: اتجاه الجزيئات وطاقة التأين (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-molecular-orientation" dir="rtl" lang="ar">
+<style>
+#fe-molecular-orientation{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-molecular-orientation *,#fe-molecular-orientation *::before,#fe-molecular-orientation *::after{box-sizing:border-box;font-family:inherit}
+#fe-molecular-orientation .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-molecular-orientation h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-molecular-orientation p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-molecular-orientation sub{font-size:.75em;line-height:0}
+#fe-molecular-orientation .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-molecular-orientation .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-molecular-orientation .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-molecular-orientation .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-molecular-orientation .chip:hover{border-color:var(--accent)}
+#fe-molecular-orientation .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-molecular-orientation .chip:focus-visible,#fe-molecular-orientation input:focus-visible,#fe-molecular-orientation button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-molecular-orientation .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-molecular-orientation .ctl label{margin:0}
+#fe-molecular-orientation .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-molecular-orientation input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-molecular-orientation .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-molecular-orientation .chk input{margin:0}
+#fe-molecular-orientation .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-molecular-orientation .stage svg text{font-family:inherit}
+#fe-molecular-orientation .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-molecular-orientation .tm{font-size:12px;fill:var(--muted)}
+#fe-molecular-orientation .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-molecular-orientation .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-molecular-orientation .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-molecular-orientation .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-molecular-orientation .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-molecular-orientation .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-molecular-orientation .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-molecular-orientation .grid2 .chip{border-radius:10px;text-align:center}
+#fe-molecular-orientation .gm{margin:.4rem 0 0}
+#fe-molecular-orientation .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-molecular-orientation .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-molecular-orientation .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-molecular-orientation .bar.on,#fe-molecular-orientation .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-molecular-orientation .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-molecular-orientation .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-molecular-orientation table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-molecular-orientation .tt th,#fe-molecular-orientation .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-molecular-orientation .tt th:first-child,#fe-molecular-orientation .tt td:first-child{text-align:right}
+#fe-molecular-orientation .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-molecular-orientation .tt .sel{background:var(--soft)}
+#fe-molecular-orientation .tt .y{color:var(--accent);font-weight:800}#fe-molecular-orientation .tt .p{color:var(--accent2);font-weight:800}#fe-molecular-orientation .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-molecular-orientation{font-size:15px}#fe-molecular-orientation .ctl{grid-template-columns:1fr 66px}#fe-molecular-orientation .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-molecular-orientation-w4-t">
+  <h3 id="fe-molecular-orientation-w4-t">الجزيء: واقف أم مضطجع؟</h3>
+  <p class="hint">أمِل الجزيئات من الوضع العمودي إلى الموازي للسطح وراقب مستوى الفراغ وطاقة التأين. الإزاحة المرسومة توضيحية بحدود 0.5 eV كما في الورقة</p>
+  <div class="row" role="group">
+    <button class="chip" data-a="90">واقف (عمودي)</button>
+    <button class="chip" data-a="0">مضطجع (موازٍ)</button>
+  </div>
+  <div class="ctl"><label for="fe-molecular-orientation-w4a">زاوية الجزيء مع السطح</label><input id="fe-molecular-orientation-w4a" type="range" min="0" max="90" step="1" value="90"><output id="fe-molecular-orientation-w4aO"></output></div>
+  <div class="stage"><svg id="fe-molecular-orientation-w4svg" viewBox="0 0 680 310" role="img" aria-label="جزيئات طويلة على سطح، تتغير وضعيتها بين الواقف والمضطجع، ومخطط طاقة يتحرك فيه مستوى الفراغ"></svg></div>
+  <div class="stats" id="fe-molecular-orientation-w4stats"></div>
+  <p class="expl" id="fe-molecular-orientation-w4ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-molecular-orientation');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2), f1=v=>(+v).toFixed(1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// vertical double arrow between ya<yb
+function va(x,ya,yb,c,w){
+  w=w||2;
+  const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+(function(){
+  const svg=$('fe-molecular-orientation-w4svg'),sl=$('fe-molecular-orientation-w4a');
+  function render(){
+    const th=+sl.value,rad=th*Math.PI/180,f=(90-th)/90;
+    const L=64,W=14;
+    let h=`<rect x="20" y="250" width="380" height="32" rx="4" style="fill:var(--soft)"/><text x="210" y="272" text-anchor="middle" class="tm">الركيزة (Substrate)</text>`;
+    for(let i=0;i<4;i++){
+      const x=75+i*90,hh=L/2*Math.sin(rad)+W/2*Math.cos(rad),yc=250-hh-2;
+      h+=`<ellipse cx="${x}" cy="${yc-20-(L/2)*Math.sin(rad)*0}" rx="40" ry="11" style="fill:var(--blue);fill-opacity:${(.38*f).toFixed(2)}"/>`;
+      h+=`<g transform="translate(${x},${yc}) rotate(${-th})"><rect x="-${L/2}" y="-${W/2}" width="${L}" height="${W}" rx="7" style="fill:var(--accent)"/>`+
+         [-20,0,20].map(o=>`<circle cx="${o}" cy="0" r="3" fill="#fff" fill-opacity=".7"/>`).join('')+`</g>`;
+    }
+    if(f>.35) h+=`<text x="210" y="150" text-anchor="middle" class="tm" style="fill:var(--blue)">سحابة π مكشوفة للفراغ</text>`;
+    // mini diagram
+    const shift=.5*f,yHOMO=255,yE0=120,yE=yE0-shift*100;
+    h+=`<line x1="440" x2="600" y1="${yHOMO}" y2="${yHOMO}" stroke="var(--blue)" stroke-width="3"/><text x="434" y="${yHOMO+4}" text-anchor="end" class="t">HOMO</text>`;
+    h+=`<line x1="440" x2="670" y1="${yE0}" y2="${yE0}" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="2 4"/>`;
+    h+=`<line x1="440" x2="670" y1="${yE}" y2="${yE}" stroke="var(--fg)" stroke-width="2.5"/><text x="434" y="${yE+4}" text-anchor="end" class="t">E<tspan dy="4" font-size="10">VAC</tspan></text>`;
+    h+=va(520,yE,yHOMO,'var(--accent2)',2.5)+`<text x="530" y="${(yE+yHOMO)/2+4}" class="t halo" style="fill:var(--accent2)">IE</text>`;
+    h+=`<text x="668" y="${yE0+16}" text-anchor="end" class="tm">E_VAC (وضع واقف)</text>`;
+    svg.innerHTML=h;
+    stats($('fe-molecular-orientation-w4stats'),[['زاوية الجزيء',th+'°'],['إزاحة IE عن الوضع الواقف',sg(shift)+' eV']]);
+    $('fe-molecular-orientation-w4aO').textContent=th+'°';
+    $('fe-molecular-orientation-w4ex').textContent=th>=85?'جزيئات واقفة: الأطراف هي ما يواجه الفراغ، فلا ثنائي قطب سطحي إضافي. نأخذها كمرجع لـIE.':
+      th<=5?'جزيئات مضطجعة: سحابة π نحو الفراغ تصنع فصل شحنات يرفع E_VAC وIE. الورقة تذكر فروقاً بحدود 0.5 eV أو أكثر.':
+      'وضع وسيط: ثنائي القطب السطحي يتزايد تدريجياً كلما اقتربت الجزيئات من الاضطجاع.';
+    EMB.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',+b.dataset.a===th));
+  }
+  sl.addEventListener('input',render);
+  EMB.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{sl.value=b.dataset.a;render();}));
+  render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: اتجاه الجزيئات وطاقة التأين ===== -->
+
+</body>
+</html>

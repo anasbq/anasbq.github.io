@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقنيات قياس مستويات الطاقة: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يقارن بين CV ومسبار كلفن وPES/IPES: أي تقنية تعطي دالة الشغل ومستوى فيرمي وطاقة التأين (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/measurement-techniques.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: تقنيات قياس مستويات الطاقة (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-measurement-techniques" dir="rtl" lang="ar">
+<style>
+#fe-measurement-techniques{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-measurement-techniques *,#fe-measurement-techniques *::before,#fe-measurement-techniques *::after{box-sizing:border-box;font-family:inherit}
+#fe-measurement-techniques .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-measurement-techniques h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-measurement-techniques p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-measurement-techniques sub{font-size:.75em;line-height:0}
+#fe-measurement-techniques .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-measurement-techniques .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-measurement-techniques .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-measurement-techniques .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-measurement-techniques .chip:hover{border-color:var(--accent)}
+#fe-measurement-techniques .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-measurement-techniques .chip:focus-visible,#fe-measurement-techniques input:focus-visible,#fe-measurement-techniques button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-measurement-techniques .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-measurement-techniques .ctl label{margin:0}
+#fe-measurement-techniques .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-measurement-techniques input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-measurement-techniques .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-measurement-techniques .chk input{margin:0}
+#fe-measurement-techniques .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-measurement-techniques .stage svg text{font-family:inherit}
+#fe-measurement-techniques .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-measurement-techniques .tm{font-size:12px;fill:var(--muted)}
+#fe-measurement-techniques .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-measurement-techniques .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-measurement-techniques .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-measurement-techniques .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-measurement-techniques .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-measurement-techniques .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-measurement-techniques .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-measurement-techniques .grid2 .chip{border-radius:10px;text-align:center}
+#fe-measurement-techniques .gm{margin:.4rem 0 0}
+#fe-measurement-techniques .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-measurement-techniques .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-measurement-techniques .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-measurement-techniques .bar.on,#fe-measurement-techniques .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-measurement-techniques .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-measurement-techniques .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-measurement-techniques table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-measurement-techniques .tt th,#fe-measurement-techniques .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-measurement-techniques .tt th:first-child,#fe-measurement-techniques .tt td:first-child{text-align:right}
+#fe-measurement-techniques .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-measurement-techniques .tt .sel{background:var(--soft)}
+#fe-measurement-techniques .tt .y{color:var(--accent);font-weight:800}#fe-measurement-techniques .tt .p{color:var(--accent2);font-weight:800}#fe-measurement-techniques .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-measurement-techniques{font-size:15px}#fe-measurement-techniques .ctl{grid-template-columns:1fr 66px}#fe-measurement-techniques .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-measurement-techniques-w6-t">
+  <h3 id="fe-measurement-techniques-w6-t">أي تقنية تعطيك أي رقم؟</h3>
+  <p class="hint">اضغط على اسم التقنية في رأس الجدول لتقرأ قوتها وقيدها</p>
+  <div id="fe-measurement-techniques-w6"></div>
+  <p class="expl" id="fe-measurement-techniques-w6ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-measurement-techniques');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2), f1=v=>(+v).toFixed(1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// vertical double arrow between ya<yb
+function va(x,ya,yb,c,w){
+  w=w||2;
+  const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+(function(){
+  const rows=['دالة الشغل WF','موضع E_F وE_VAC كلٌّ على حدة','IE وEA (مستويا VBM/CBM)','فيلم رقيق شبيه بالجهاز'];
+  const T=[
+    {n:'CV',v:[0,0,1,0],x:'القياس الفولتّامتري الحلقي (CV): يعطي جهود الاختزال والتأكسد، ومنها يمكن من حيث المبدأ تقدير EA وIE. القيد: يُجرى غالباً على جزيئات في محلول، وهي بيئة تختلف جذرياً عن الفيلم الرقيق، فالاستقطاب الكهروستاتيكي الذي تولّده الشحنة يختلف بين الحالتين. النتيجة فروقات منهجية يصعب التنبؤ بها وكمّها، رغم أن الاتجاهات العامة تُستعاد بشكل صحيح. ولا تعطي أي معلومة عن WF وE_F وE_VAC.'},
+    {n:'Kelvin (CPD)',v:[2,0,0,2],x:'مسبار كلفن: يقيس فرق الجهد التلامسي (CPD) فيعطيك WF نسبةً إلى مسبار مرجعي، وبدقة، حتى على أفلام عازلة نسبياً. ويمكن إجراؤه في الظلام، وهي ميزة على التحليل الطيفي الضوئي في الأسطح التي ينحني فيها النطاق ويتأثر بالجهد الضوئي السطحي (Surface Photovoltage). ويمكن تغيير الظروف البيئية بشرط ثبات WF المسبار. القيد: لا معلومات عن مستويات الطاقة، فلا IE ولا EA.'},
+    {n:'PES + IPES',v:[2,2,2,2],x:'التحليل الطيفي الضوئي (PES) والضوئي العكسي (IPES): الأول يفحص الحالات الممتلئة والثاني الفارغة، فتحصل على VBM/HOMO وCBM/LUMO، ومنهما IE وEA وE_G وE_F وWF. تُحدَّد E_F بكشف "درجة فيرمي" على معدن متصل كهربائياً بالعيّنة، وE_VAC بكشف أبطأ الإلكترونات المتحررة بالتهييج الضوئي. القيد: في المواد الجزيئية تعمل التقنيتان على مقاييس زمنية تستبعد الاسترخاء النووي، فتأتي مستويات النقل مزاحة بنحو 100–150 meV عن مستوى البولارون المسترخي. ومع التصحيح تبقى الأدق والأكمل.'}
+  ];
+  let sel=2;const root=$('fe-measurement-techniques-w6');
+  const sym=['<span class="n">✗</span>','<span class="p">~</span>','<span class="y">✓</span>'];
+  function render(){
+    root.innerHTML=`<table class="tt"><thead><tr><th></th>${T.map((t,i)=>`<th class="${i===sel?'sel':''}"><button data-i="${i}" dir="ltr">${t.n}</button></th>`).join('')}</tr></thead><tbody>`+
+      rows.map((r,j)=>`<tr><td>${r}</td>${T.map((t,i)=>`<td class="${i===sel?'sel':''}">${sym[t.v[j]]}</td>`).join('')}</tr>`).join('')+
+      `</tbody></table><div class="hint" style="margin:.2rem 0 0">✓ مباشر &nbsp; ~ تقدير غير مباشر &nbsp; ✗ لا يعطيه</div>`;
+    $('fe-measurement-techniques-w6ex').textContent=T[sel].x;
+    root.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;render();}));
+  }
+  render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: تقنيات قياس مستويات الطاقة ===== -->
+
+</body>
+</html>

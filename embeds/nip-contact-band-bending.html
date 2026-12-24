@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تلامس طبقات n-i-p وانحناء النطاقات: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف يتساوى مستوى فيرمي عند تلامس الطبقات n وi وp فتنحني النطاقات ويظهر الجهد المدمج. إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/nip-contact-band-bending.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: تلامس طبقات n-i-p وانحناء النطاقات (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-nip-contact-band-bending" dir="rtl" lang="ar">
+<style>
+#fe-nip-contact-band-bending{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-nip-contact-band-bending *,#fe-nip-contact-band-bending *::before,#fe-nip-contact-band-bending *::after{box-sizing:border-box;font-family:inherit}
+#fe-nip-contact-band-bending .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-nip-contact-band-bending h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-nip-contact-band-bending p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-nip-contact-band-bending sub{font-size:.75em;line-height:0}
+#fe-nip-contact-band-bending .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-nip-contact-band-bending .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-nip-contact-band-bending .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-nip-contact-band-bending .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-nip-contact-band-bending .chip:hover{border-color:var(--accent)}
+#fe-nip-contact-band-bending .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-nip-contact-band-bending .chip:focus-visible,#fe-nip-contact-band-bending input:focus-visible,#fe-nip-contact-band-bending button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-nip-contact-band-bending .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-nip-contact-band-bending .ctl label{margin:0}
+#fe-nip-contact-band-bending .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-nip-contact-band-bending input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-nip-contact-band-bending .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-nip-contact-band-bending .chk input{margin:0}
+#fe-nip-contact-band-bending .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-nip-contact-band-bending .stage svg text{font-family:inherit}
+#fe-nip-contact-band-bending .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-nip-contact-band-bending .tm{font-size:12px;fill:var(--muted)}
+#fe-nip-contact-band-bending .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-nip-contact-band-bending .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-nip-contact-band-bending .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-nip-contact-band-bending .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-nip-contact-band-bending .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-nip-contact-band-bending .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-nip-contact-band-bending .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-nip-contact-band-bending .grid2 .chip{border-radius:10px;text-align:center}
+#fe-nip-contact-band-bending .gm{margin:.4rem 0 0}
+#fe-nip-contact-band-bending .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-nip-contact-band-bending .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-nip-contact-band-bending .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-nip-contact-band-bending .bar.on,#fe-nip-contact-band-bending .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-nip-contact-band-bending .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-nip-contact-band-bending .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-nip-contact-band-bending table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-nip-contact-band-bending .tt th,#fe-nip-contact-band-bending .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-nip-contact-band-bending .tt th:first-child,#fe-nip-contact-band-bending .tt td:first-child{text-align:right}
+#fe-nip-contact-band-bending .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-nip-contact-band-bending .tt .sel{background:var(--soft)}
+#fe-nip-contact-band-bending .tt .y{color:var(--accent);font-weight:800}#fe-nip-contact-band-bending .tt .p{color:var(--accent2);font-weight:800}#fe-nip-contact-band-bending .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-nip-contact-band-bending{font-size:15px}#fe-nip-contact-band-bending .ctl{grid-template-columns:1fr 66px}#fe-nip-contact-band-bending .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-nip-contact-band-bending-w3-t">
+  <h3 id="fe-nip-contact-band-bending-w3-t">عندما تتلامس الطبقات: الإلكترونات تتعادل في المنسوب</h3>
+  <p class="hint">قرّب الطبقات من بعضها. الخط الأخضر المتقطع هو E<sub>F</sub>، والخط الرمادي المتقطع هو E<sub>VAC</sub></p>
+  <div class="ctl"><label for="fe-nip-contact-band-bending-w3u">تلامس الطبقات</label><input id="fe-nip-contact-band-bending-w3u" type="range" min="0" max="100" step="1" value="0"><output id="fe-nip-contact-band-bending-w3uO"></output></div>
+  <div class="stage"><svg id="fe-nip-contact-band-bending-w3svg" viewBox="0 0 700 380" role="img" aria-label="ثلاث طبقات n وi وp يتساوى فيها مستوى فيرمي عند التلامس فتنحني النطاقات"></svg></div>
+  <div class="stats" id="fe-nip-contact-band-bending-w3stats"></div>
+  <p class="expl" id="fe-nip-contact-band-bending-w3ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-nip-contact-band-bending');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+function va(x,ya,yb,c,w){
+  w=w||2;const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+(function(){
+  const svg=$('fe-nip-contact-band-bending-w3svg'),sl=$('fe-nip-contact-band-bending-w3u');
+  const A={ea:3.9,ie:5.4,wf:4.65};
+  const N={ea:4.0,eg:3.2};N.ie=N.ea+N.eg;N.wf=N.ea+.1;
+  const P={ie:5.3,eg:3.0};P.ea=P.ie-P.eg;P.wf=P.ie-.1;
+  const s=26,Y=e=>24+(5.2-e)*s;
+  function render(){
+    const u=+sl.value/100,g=(1-u)*26;
+    const n0=44,n1=205-g,i0=205,i1=455,p0=455+g,p1=640;
+    const sn=u*N.wf,sp=u*P.wf;
+    let h='';
+    const layer=(x0,x1,yCl,yCr,yVl,yVr,c)=>`<polygon points="${x0},${yCl} ${x1},${yCr} ${x1},${yVr} ${x0},${yVl}" style="fill:${c};fill-opacity:.2"/>`+
+      `<line x1="${x0}" x2="${x1}" y1="${yCl}" y2="${yCr}" stroke="var(--blue)" stroke-width="2.5"/><line x1="${x0}" x2="${x1}" y1="${yVl}" y2="${yVr}" stroke="var(--blue)" stroke-width="2.5"/>`;
+    h+=layer(n0,n1,Y(-N.ea+sn),Y(-N.ea+sn),Y(-N.ie+sn),Y(-N.ie+sn),'var(--blue)');
+    h+=layer(i0,i1,Y(-A.ea+sn),Y(-A.ea+sp),Y(-A.ie+sn),Y(-A.ie+sp),'var(--muted)');
+    h+=layer(p0,p1,Y(-P.ea+sp),Y(-P.ea+sp),Y(-P.ie+sp),Y(-P.ie+sp),'var(--accent2)');
+    // fermi per layer
+    const ef=(x0,x1,w)=>{const y=Y(-(1-u)*w);return `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="7 4"/>`};
+    h+=ef(n0,n1,N.wf)+ef(i0,i1,A.wf)+ef(p0,p1,P.wf);
+    // vacuum
+    h+=`<polyline points="${n0},${Y(sn)} ${n1},${Y(sn)} ${i0},${Y(sn)} ${i1},${Y(sp)} ${p0},${Y(sp)} ${p1},${Y(sp)}" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="2 4"/>`;
+    h+=`<text x="40" y="${Y(sn)-6}" text-anchor="end" class="t">E<tspan dy="4" font-size="10">VAC</tspan></text>`;
+    h+=`<text x="${(n0+n1)/2}" y="14" text-anchor="middle" class="t" style="fill:var(--blue)">n</text><text x="${(i0+i1)/2}" y="14" text-anchor="middle" class="t">i</text><text x="${(p0+p1)/2}" y="14" text-anchor="middle" class="t" style="fill:var(--accent2)">p</text>`;
+    h+=`<text x="${(n0+n1)/2}" y="${Y(-N.ea+sn)-8}" text-anchor="middle" class="tm">CBM</text><text x="${(n0+n1)/2}" y="${Y(-N.ie+sn)+16}" text-anchor="middle" class="tm">VBM</text>`;
+    if(u>.95){
+      h+=va(672,Y(N.wf),Y(P.wf),'var(--fg)',2)+`<text x="664" y="${(Y(N.wf)+Y(P.wf))/2+4}" text-anchor="end" class="t halo">V<tspan dy="4" font-size="10">bi</tspan> = ${f2(P.wf-N.wf)} eV</text>`;
+    }
+    svg.innerHTML=h;
+    const full=u>.95;
+    stats($('fe-nip-contact-band-bending-w3stats'),[['WF للطبقة n (eV)',f2(N.wf)],['WF للطبقة p (eV)',f2(P.wf)],['الجهد المدمج V_bi (eV)',full?f2(P.wf-N.wf):'—']]);
+    $('fe-nip-contact-band-bending-w3uO').textContent=Math.round(u*100)+'%';
+    $('fe-nip-contact-band-bending-w3ex').textContent=u<.05?'قبل التلامس: لكل مادة منسوبها الخاص (الخط الأخضر). منسوب n أعلى (دالة شغل صغيرة) ومنسوب p أدنى (دالة شغل كبيرة). الخط الرمادي المتقطع مستوى الفراغ المشترك افتراضاً.':
+      !full?'أثناء التقارب: المنسوبان يتساويان تدريجياً، فتتحرك الطبقات بالنسبة لبعضها وتنحني النطاقات في الطبقة الوسطى.':
+      'تلامس كامل: صار منسوب فيرمي واحداً. ولأن موضع الطابقين بالنسبة لمستوى الفراغ المحلي ثابت لكل مادة، انحنى مستوى الفراغ وانحنى معه كل شيء: انحدار بارتفاع V_bi = WF_p − WF_n يهبط نحو n ويرتفع نحو p.';
+  }
+  sl.addEventListener('input',render);render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: تلامس طبقات n-i-p وانحناء النطاقات ===== -->
+
+</body>
+</html>

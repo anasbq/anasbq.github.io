@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابتا خلية n-i-p: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي: كيف تقبل الطبقة n الإلكترونات وترفض الفجوات، وكيف تفعل الطبقة p العكس، مع إمكانية تغيير مواضع النطاقات. إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/nip-selective-contacts.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: بوابتا خلية n-i-p (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-nip-selective-contacts" dir="rtl" lang="ar">
+<style>
+#fe-nip-selective-contacts{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-nip-selective-contacts *,#fe-nip-selective-contacts *::before,#fe-nip-selective-contacts *::after{box-sizing:border-box;font-family:inherit}
+#fe-nip-selective-contacts .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-nip-selective-contacts h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-nip-selective-contacts p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-nip-selective-contacts sub{font-size:.75em;line-height:0}
+#fe-nip-selective-contacts .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-nip-selective-contacts .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-nip-selective-contacts .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-nip-selective-contacts .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-nip-selective-contacts .chip:hover{border-color:var(--accent)}
+#fe-nip-selective-contacts .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-nip-selective-contacts .chip:focus-visible,#fe-nip-selective-contacts input:focus-visible,#fe-nip-selective-contacts button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-nip-selective-contacts .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-nip-selective-contacts .ctl label{margin:0}
+#fe-nip-selective-contacts .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-nip-selective-contacts input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-nip-selective-contacts .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-nip-selective-contacts .chk input{margin:0}
+#fe-nip-selective-contacts .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-nip-selective-contacts .stage svg text{font-family:inherit}
+#fe-nip-selective-contacts .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-nip-selective-contacts .tm{font-size:12px;fill:var(--muted)}
+#fe-nip-selective-contacts .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-nip-selective-contacts .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-nip-selective-contacts .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-nip-selective-contacts .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-nip-selective-contacts .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-nip-selective-contacts .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-nip-selective-contacts .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-nip-selective-contacts .grid2 .chip{border-radius:10px;text-align:center}
+#fe-nip-selective-contacts .gm{margin:.4rem 0 0}
+#fe-nip-selective-contacts .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-nip-selective-contacts .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-nip-selective-contacts .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-nip-selective-contacts .bar.on,#fe-nip-selective-contacts .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-nip-selective-contacts .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-nip-selective-contacts .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-nip-selective-contacts table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-nip-selective-contacts .tt th,#fe-nip-selective-contacts .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-nip-selective-contacts .tt th:first-child,#fe-nip-selective-contacts .tt td:first-child{text-align:right}
+#fe-nip-selective-contacts .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-nip-selective-contacts .tt .sel{background:var(--soft)}
+#fe-nip-selective-contacts .tt .y{color:var(--accent);font-weight:800}#fe-nip-selective-contacts .tt .p{color:var(--accent2);font-weight:800}#fe-nip-selective-contacts .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-nip-selective-contacts{font-size:15px}#fe-nip-selective-contacts .ctl{grid-template-columns:1fr 66px}#fe-nip-selective-contacts .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-nip-selective-contacts-w4-t">
+  <h3 id="fe-nip-selective-contacts-w4-t">بوابتا الخلية: من يمرّ ومن يُحجز؟</h3>
+  <p class="hint">أطلق إلكتروناً أو فجوة نحو أيٍّ من الجانبين. ثم غيّر مواضع طابقي n وp وراقب متى تتعطل البوابة</p>
+  <div class="grid2" role="group" aria-label="أطلق حاملاً">
+    <button class="chip" data-c="e" data-s="n">إلكترون ← نحو n</button>
+    <button class="chip" data-c="h" data-s="n">فجوة ← نحو n</button>
+    <button class="chip" data-c="e" data-s="p">إلكترون ← نحو p</button>
+    <button class="chip" data-c="h" data-s="p">فجوة ← نحو p</button>
+  </div>
+  <div class="ctl"><label for="fe-nip-selective-contacts-w4ea">قاع طابق n العلوي (EA<sub>n</sub>)</label><input id="fe-nip-selective-contacts-w4ea" type="range" min="3.3" max="4.6" step="0.05" value="4"><output id="fe-nip-selective-contacts-w4eaO"></output></div>
+  <div class="ctl"><label for="fe-nip-selective-contacts-w4ip">سقف طابق p السفلي (IE<sub>p</sub>)</label><input id="fe-nip-selective-contacts-w4ip" type="range" min="4.8" max="6" step="0.05" value="5.3"><output id="fe-nip-selective-contacts-w4ipO"></output></div>
+  <div class="stage"><svg id="fe-nip-selective-contacts-w4svg" viewBox="0 0 680 310" role="img" aria-label="مخطط نطاقات خلية n-i-p يتحرك فيه إلكترون أو فجوة ويتوقف عند الحواجز"></svg></div>
+  <div class="stats" id="fe-nip-selective-contacts-w4stats"></div>
+  <p class="expl" id="fe-nip-selective-contacts-w4ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-nip-selective-contacts');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+function va(x,ya,yb,c,w){
+  w=w||2;const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+(function(){
+  const svg=$('fe-nip-selective-contacts-w4svg'),A={ea:3.9,ie:5.4};
+  const st={ea:4,ip:5.3};
+  const s=34,Y=e=>50+(3.2-e)*s;
+  const X={n0:50,n1:200,i1:460,p1:630},BLOCK=.3;
+  let anim=null,ball=null;
+  const model=()=>{const n={ea:st.ea};n.ie=n.ea+3.2;n.wf=n.ea+.1;const p={ie:st.ip};p.ea=p.ie-3;p.wf=p.ie-.1;return{n,p};};
+  const V=(m,x)=>x<=X.n1?m.n.wf:x>=X.i1?m.p.wf:m.n.wf+(m.p.wf-m.n.wf)*(x-X.n1)/(X.i1-X.n1);
+  const lay=x=>x<=X.n1?'n':x<X.i1?'i':'p';
+  const EAx=(m,l)=>l==='n'?m.n.ea:l==='i'?A.ea:m.p.ea;
+  const IEx=(m,l)=>l==='n'?m.n.ie:l==='i'?A.ie:m.p.ie;
+  const cbm=(m,x)=>V(m,x)-EAx(m,lay(x)),vbm=(m,x)=>V(m,x)-IEx(m,lay(x));
+  function barriers(m){return{eN:A.ea-m.n.ea,hN:m.n.ie-A.ie,eP:A.ea-m.p.ea,hP:m.p.ie-A.ie};}
+  const fmt=b=>b>BLOCK?'✗ حاجز '+f2(b):b>.02?'~ عتبة '+f2(b):b<-.02?'✓ نزول '+f2(-b):'✓ ممر';
+  function render(){
+    const m=model();let h='';
+    const poly=(x0,x1,c)=>{const l=(x)=>({c:Y(cbm(m,x===x1?x1-.01:x===x0?x0+.01:x)),v:Y(vbm(m,x===x1?x1-.01:x===x0?x0+.01:x))});
+      const a=l(x0),b=l(x1);
+      return `<polygon points="${x0},${a.c} ${x1},${b.c} ${x1},${b.v} ${x0},${a.v}" style="fill:${c};fill-opacity:.2"/><line x1="${x0}" x2="${x1}" y1="${a.c}" y2="${b.c}" stroke="var(--blue)" stroke-width="2.5"/><line x1="${x0}" x2="${x1}" y1="${a.v}" y2="${b.v}" stroke="var(--blue)" stroke-width="2.5"/>`;};
+    h+=poly(X.n0,X.n1,'var(--blue)')+poly(X.n1,X.i1,'var(--muted)')+poly(X.i1,X.p1,'var(--accent2)');
+    h+=`<line x1="40" x2="640" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 4"/><text x="646" y="${Y(0)+4}" class="t" style="fill:var(--accent)">E<tspan dy="4" font-size="10">F</tspan></text>`;
+    h+=`<line x1="${X.n1}" x2="${X.n1}" y1="30" y2="290" stroke="var(--border)" stroke-dasharray="3 4"/><line x1="${X.i1}" x2="${X.i1}" y1="30" y2="290" stroke="var(--border)" stroke-dasharray="3 4"/>`;
+    h+=`<text x="125" y="20" text-anchor="middle" class="t" style="fill:var(--blue)">n</text><text x="330" y="20" text-anchor="middle" class="t">i (المُمتصّ)</text><text x="545" y="20" text-anchor="middle" class="t" style="fill:var(--accent2)">p</text>`;
+    if(ball){
+      const y=ball.c==='e'?Y(cbm(m,ball.x)):Y(vbm(m,ball.x));
+      if(ball.c==='e') h+=`<circle cx="${ball.x}" cy="${y}" r="9" style="fill:var(--blue)" stroke="var(--card)" stroke-width="2"/><text x="${ball.x}" y="${y+4}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−</text>`;
+      else h+=`<circle cx="${ball.x}" cy="${y}" r="9" fill="var(--card)" stroke="var(--accent2)" stroke-width="3"/><text x="${ball.x}" y="${y+4}" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--accent2)">+</text>`;
+      if(ball.blocked) h+=`<text x="${ball.x+(ball.side==='n'?-18:18)}" y="${y-12}" text-anchor="middle" font-size="22" font-weight="800" fill="#e53e3e">✗</text>`;
+    }
+    svg.innerHTML=h;
+    const b=barriers(m);
+    stats($('fe-nip-selective-contacts-w4stats'),[['إلكترون ← n',fmt(b.eN)],['فجوة ← n',fmt(b.hN)],['إلكترون ← p',fmt(b.eP)],['فجوة ← p',fmt(b.hP)],['V_bi (eV)',f2(m.p.wf-m.n.wf)]]);
+    $('fe-nip-selective-contacts-w4eaO').textContent=f2(st.ea)+' eV';$('fe-nip-selective-contacts-w4ipO').textContent=f2(st.ip)+' eV';
+  }
+  function say(t){$('fe-nip-selective-contacts-w4ex').textContent=t;}
+  function run(c,side){
+    if(anim)cancelAnimationFrame(anim);
+    const m=model(),b=barriers(m);
+    const bar=c==='e'?(side==='n'?b.eN:b.eP):(side==='n'?b.hN:b.hP);
+    const blocked=bar>BLOCK;
+    const x0=330,xEnd=side==='n'?X.n0+14:X.p1-14,xStop=blocked?(side==='n'?X.n1+6:X.i1-6):xEnd;
+    const dir=Math.sign(xStop-x0);let x=x0,last=0;
+    ball={c,x,side,blocked:false};say('...');
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function done(){
+      ball={c,x:xStop,side,blocked};render();
+      const who=c==='e'?'الإلكترون':'الفجوة',where=side==='n'?'n':'p';
+      if(blocked) say(`${who} توقف عند حدّ i/${where}: الحاجز ${f2(bar)} eV أعلى مما يقفزه. لا طريق طاقياً مفتوحاً، فالبوابة ترفضه.`);
+      else say(`${who} عبر إلى الطبقة ${where} بسلام`+(bar<-.3?`، لكنه نزل درجة كبيرة (${f2(-bar)} eV) تبددت طاقتها حرارة، وهذا يعني جهداً أقل من الخلية.`:'.'));
+    }
+    if(reduce){done();return;}
+    function step(t){
+      const dt=last?(t-last)/1000:0;last=t;x+=dir*190*dt;
+      if((dir>0&&x>=xStop)||(dir<0&&x<=xStop)){done();anim=null;return;}
+      ball={c,x,side,blocked:false};render();anim=requestAnimationFrame(step);
+    }
+    anim=requestAnimationFrame(step);
+  }
+  EMB.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.c,b.dataset.s)));
+  $('fe-nip-selective-contacts-w4ea').addEventListener('input',e=>{st.ea=+e.target.value;ball=null;render();say('غيّرت موضع الطابق. أطلق حاملاً لترى النتيجة.');});
+  $('fe-nip-selective-contacts-w4ip').addEventListener('input',e=>{st.ip=+e.target.value;ball=null;render();say('غيّرت موضع الطابق. أطلق حاملاً لترى النتيجة.');});
+  render();say('اضغط أحد الأزرار لإطلاق إلكترون أو فجوة. الإلكترون يتدحرج على الطابق العلوي، والفجوة تطفو على السفلي.');
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: بوابتا خلية n-i-p ===== -->
+
+</body>
+</html>

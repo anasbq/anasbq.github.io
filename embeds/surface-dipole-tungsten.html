@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثنائي القطب السطحي ودالة الشغل: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف يرفع ثنائي القطب السطحي مستوى الفراغ ودالة الشغل، مع مثال سطحي التنغستن (111) و(110) (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/surface-dipole-tungsten.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: ثنائي القطب السطحي ودالة الشغل (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-surface-dipole-tungsten" dir="rtl" lang="ar">
+<style>
+#fe-surface-dipole-tungsten{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-surface-dipole-tungsten *,#fe-surface-dipole-tungsten *::before,#fe-surface-dipole-tungsten *::after{box-sizing:border-box;font-family:inherit}
+#fe-surface-dipole-tungsten .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-surface-dipole-tungsten h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-surface-dipole-tungsten p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-surface-dipole-tungsten sub{font-size:.75em;line-height:0}
+#fe-surface-dipole-tungsten .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-surface-dipole-tungsten .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-surface-dipole-tungsten .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-surface-dipole-tungsten .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-surface-dipole-tungsten .chip:hover{border-color:var(--accent)}
+#fe-surface-dipole-tungsten .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-surface-dipole-tungsten .chip:focus-visible,#fe-surface-dipole-tungsten input:focus-visible,#fe-surface-dipole-tungsten button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-surface-dipole-tungsten .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-surface-dipole-tungsten .ctl label{margin:0}
+#fe-surface-dipole-tungsten .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-surface-dipole-tungsten input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-surface-dipole-tungsten .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-surface-dipole-tungsten .chk input{margin:0}
+#fe-surface-dipole-tungsten .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-surface-dipole-tungsten .stage svg text{font-family:inherit}
+#fe-surface-dipole-tungsten .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-surface-dipole-tungsten .tm{font-size:12px;fill:var(--muted)}
+#fe-surface-dipole-tungsten .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-surface-dipole-tungsten .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-surface-dipole-tungsten .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-surface-dipole-tungsten .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-surface-dipole-tungsten .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-surface-dipole-tungsten .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-surface-dipole-tungsten .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-surface-dipole-tungsten .grid2 .chip{border-radius:10px;text-align:center}
+#fe-surface-dipole-tungsten .gm{margin:.4rem 0 0}
+#fe-surface-dipole-tungsten .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-surface-dipole-tungsten .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-surface-dipole-tungsten .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-surface-dipole-tungsten .bar.on,#fe-surface-dipole-tungsten .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-surface-dipole-tungsten .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-surface-dipole-tungsten .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-surface-dipole-tungsten table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-surface-dipole-tungsten .tt th,#fe-surface-dipole-tungsten .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-surface-dipole-tungsten .tt th:first-child,#fe-surface-dipole-tungsten .tt td:first-child{text-align:right}
+#fe-surface-dipole-tungsten .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-surface-dipole-tungsten .tt .sel{background:var(--soft)}
+#fe-surface-dipole-tungsten .tt .y{color:var(--accent);font-weight:800}#fe-surface-dipole-tungsten .tt .p{color:var(--accent2);font-weight:800}#fe-surface-dipole-tungsten .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-surface-dipole-tungsten{font-size:15px}#fe-surface-dipole-tungsten .ctl{grid-template-columns:1fr 66px}#fe-surface-dipole-tungsten .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-surface-dipole-tungsten-w2-t">
+  <h3 id="fe-surface-dipole-tungsten-w2-t">ثنائي القطب السطحي: مكثف بسماكة ذرات</h3>
+  <p class="hint">حرّك الشريط ليتغير ثنائي القطب السطحي، أو اختر سطحي التنغستن. لاحظ أن الداخل لا يتغير، بينما E<sub>VAC</sub> هو الذي يتحرك</p>
+  <div class="row" role="group">
+    <button class="chip on" data-w="0">W (111): ‎4.47 eV</button>
+    <button class="chip" data-w="0.78">W (110): ‎5.25 eV</button>
+  </div>
+  <div class="ctl"><label for="fe-surface-dipole-tungsten-w2d">تغيير ثنائي القطب السطحي</label><input id="fe-surface-dipole-tungsten-w2d" type="range" min="-1" max="1" step="0.01" value="0"><output id="fe-surface-dipole-tungsten-w2dO"></output></div>
+  <div class="stage"><svg id="fe-surface-dipole-tungsten-w2svg" viewBox="0 0 680 320" role="img" aria-label="رسم لسطح معدن يوضح طبقة شحنة سالبة خارجه وجهداً يرتفع عند السطح"></svg></div>
+  <div class="stats" id="fe-surface-dipole-tungsten-w2stats"></div>
+  <p class="expl" id="fe-surface-dipole-tungsten-w2ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-surface-dipole-tungsten');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2), f1=v=>(+v).toFixed(1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// vertical double arrow between ya<yb
+function va(x,ya,yb,c,w){
+  w=w||2;
+  const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+(function(){
+  const base=4.47,svg=$('fe-surface-dipole-tungsten-w2svg');let d=0;
+  const ions=[[],[],[]];
+  const dots=[[75,150],[118,198],[160,140],[205,222],[92,262],[140,266],[188,172],[60,205],[230,255],[110,125]];
+  function render(){
+    const wf=base+d,yEF=235,yE=yEF-wf*30,yin=275;
+    let h='';
+    h+=`<rect x="30" y="95" width="225" height="205" rx="6" style="fill:var(--soft)"/>`;
+    for(let c=0;c<5;c++)for(let r=0;r<5;r++){
+      const x=60+c*40,y=125+r*38;
+      h+=`<circle cx="${x}" cy="${y}" r="9" style="fill:var(--accent2);fill-opacity:.9"/>`;
+      if(c===4) h+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">+</text>`;
+    }
+    dots.forEach(p=>h+=`<circle cx="${p[0]+10}" cy="${p[1]}" r="3" style="fill:var(--blue);fill-opacity:.7"/>`);
+    // electron cloud outside
+    const cx=268+d*14;
+    for(let i=0;i<8;i++){h+=`<circle cx="${cx}" cy="${125+i*24}" r="5" style="fill:var(--blue);fill-opacity:.85"/><text x="${cx}" y="${129+i*24}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">−</text>`;}
+    // curve + levels
+    h+=`<line x1="30" x2="650" y1="${yEF}" y2="${yEF}" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="7 4"/>`;
+    h+=`<path d="M30 ${yin} H225 C255 ${yin} 268 ${yE} 305 ${yE} H650" fill="none" stroke="var(--fg)" stroke-width="3"/>`;
+    h+=`<text x="652" y="${yE-7}" text-anchor="end" class="t">E<tspan dy="4" font-size="10">VAC</tspan></text>`;
+    h+=`<text x="40" y="${yEF-7}" class="t" style="fill:var(--accent)">E<tspan dy="4" font-size="10">F</tspan></text>`;
+    h+=va(560,yE,yEF,'var(--accent)',2.5)+`<text x="550" y="${(yE+yEF)/2+4}" text-anchor="end" class="t halo">WF = ${f2(wf)} eV</text>`;
+    h+=`<text x="142" y="314" text-anchor="middle" class="tm">داخل المعدن</text><text x="440" y="314" text-anchor="middle" class="tm">خارج السطح (فراغ)</text>`;
+    h+=`<text x="268" y="84" text-anchor="middle" class="tm">طبقة سالبة</text><text x="222" y="84" text-anchor="middle" class="tm" style="fill:var(--accent2)">طبقة موجبة</text>`;
+    svg.innerHTML=h;
+    stats($('fe-surface-dipole-tungsten-w2stats'),[['WF (eV)',f2(wf)],['الفرق عن W(111)',sg(d)+' eV']]);
+    $('fe-surface-dipole-tungsten-w2dO').textContent=sg(d);
+    const e=$('fe-surface-dipole-tungsten-w2ex');
+    e.textContent=Math.abs(d-0.78)<0.006?'هذا هو الفرق الفعلي بين السطحين (110) و(111) للتنغستن: 0.78 eV من السطح وحده.':
+      d>0.005?'ثنائي القطب أقوى: الطبقة السالبة أبعد عن السطح، فترتفع E_VAC وتزداد WF.':
+      d<-0.005?'ثنائي القطب أضعف: الطبقة السالبة أقرب، فتنخفض E_VAC وتقل WF.':
+      'W(111) النظيف: القيمة المرجعية 4.47 eV.';
+    EMB.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.w-d)<0.006));
+  }
+  $('fe-surface-dipole-tungsten-w2d').addEventListener('input',e=>{d=+e.target.value;render();});
+  EMB.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{d=+b.dataset.w;$('fe-surface-dipole-tungsten-w2d').value=d;render();}));
+  render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: ثنائي القطب السطحي ودالة الشغل ===== -->
+
+</body>
+</html>

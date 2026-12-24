@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الفوتون إلى زوج إلكترون–فجوة: رسم تفاعلي</title>
+<meta name="description" content="رسم تفاعلي يوضح كيف يرفع فوتون إلكتروناً عبر فجوة الطاقة ويترك فجوة، وماذا يحدث للطاقة الزائدة. إعداد أنس بلغيث.">
+<link rel="canonical" href="https://anasbq.github.io/embeds/photon-bandgap.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}body{padding:4px}</style>
+</head>
+<body>
+<!-- ===== بداية: من الفوتون إلى زوج إلكترون–فجوة (انسخ كل ما بين البداية والنهاية) ===== -->
+<div id="fe-photon-bandgap" dir="rtl" lang="ar">
+<style>
+#fe-photon-bandgap{all:initial;--bg:#FBFAF5;--card:#FFFFFF;--fg:#1B1F1E;--muted:#6B6A63;--border:#E4E0D3;--accent:#2F6F6A;--accent2:#B5651D;--blue:#3E5C76;--purple:#6A4C93;--soft:#F3F1EA;
+  display:block;direction:rtl;text-align:right;max-width:760px;margin:20px auto;color:var(--fg);font:400 16px/1.9 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+#fe-photon-bandgap *,#fe-photon-bandgap *::before,#fe-photon-bandgap *::after{box-sizing:border-box;font-family:inherit}
+#fe-photon-bandgap .widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin:0}
+#fe-photon-bandgap h3{margin:0 0 .15rem;padding:0;border:0;background:none;text-align:right;color:var(--fg);font:700 1.1rem/1.7 'Noto Serif Arabic','IBM Plex Sans Arabic',serif}
+#fe-photon-bandgap p{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;text-align:right}
+#fe-photon-bandgap sub{font-size:.75em;line-height:0}
+#fe-photon-bandgap .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#fe-photon-bandgap .hint{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.8}
+#fe-photon-bandgap .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+#fe-photon-bandgap .chip{font:inherit;font-size:.9rem;line-height:1.5;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;margin:0;-webkit-appearance:none;appearance:none}
+#fe-photon-bandgap .chip:hover{border-color:var(--accent)}
+#fe-photon-bandgap .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#fe-photon-bandgap .chip:focus-visible,#fe-photon-bandgap input:focus-visible,#fe-photon-bandgap button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fe-photon-bandgap .ctl{display:grid;grid-template-columns:minmax(120px,200px) 1fr 74px;align-items:center;gap:.7rem;margin:.15rem 0;font-size:.9rem;line-height:1.6}
+#fe-photon-bandgap .ctl label{margin:0}
+#fe-photon-bandgap .ctl output{direction:ltr;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+#fe-photon-bandgap input[type=range]{direction:ltr;width:100%;accent-color:var(--accent);margin:0}
+#fe-photon-bandgap .chk{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin:.3rem 0}
+#fe-photon-bandgap .chk input{margin:0}
+#fe-photon-bandgap .stage svg{width:100%;height:auto;display:block;direction:ltr}
+#fe-photon-bandgap .stage svg text{font-family:inherit}
+#fe-photon-bandgap .t{font-size:13px;font-weight:700;fill:var(--fg)}
+#fe-photon-bandgap .tm{font-size:12px;fill:var(--muted)}
+#fe-photon-bandgap .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#fe-photon-bandgap .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;margin:.7rem 0 .2rem}
+#fe-photon-bandgap .stat{background:var(--soft);border-radius:10px;padding:.35rem .7rem;line-height:1.5}
+#fe-photon-bandgap .stat small{display:block;color:var(--muted);font-size:.78rem}
+#fe-photon-bandgap .stat span{font-weight:800;font-size:1.02rem;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+#fe-photon-bandgap .expl{margin:.7rem 0 0;padding:.6rem .9rem;background:var(--soft);border-radius:10px;font-size:.93rem;line-height:1.9;min-height:3.4em}
+#fe-photon-bandgap .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+#fe-photon-bandgap .grid2 .chip{border-radius:10px;text-align:center}
+#fe-photon-bandgap .gm{margin:.4rem 0 0}
+#fe-photon-bandgap .gm .lab{font-size:.9rem;margin:.5rem 0 .1rem;color:var(--muted)}
+#fe-photon-bandgap .track{position:relative;direction:ltr;height:34px;border-radius:8px;background:var(--soft)}
+#fe-photon-bandgap .bar{position:absolute;top:3px;bottom:3px;border:2px solid transparent;border-radius:6px;color:#fff;font:700 .8rem/1 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;direction:ltr;opacity:.8;margin:0}
+#fe-photon-bandgap .bar.on,#fe-photon-bandgap .bar:hover{opacity:1;border-color:var(--fg)}
+#fe-photon-bandgap .axis{position:relative;direction:ltr;height:22px;margin-top:.5rem;border-top:1px solid var(--border)}
+#fe-photon-bandgap .axis i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:.75rem;color:var(--muted)}
+#fe-photon-bandgap table.tt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.7;margin:.4rem 0}
+#fe-photon-bandgap .tt th,#fe-photon-bandgap .tt td{padding:.35rem .4rem;border:0;border-bottom:1px solid var(--border);text-align:center;background:none}
+#fe-photon-bandgap .tt th:first-child,#fe-photon-bandgap .tt td:first-child{text-align:right}
+#fe-photon-bandgap .tt th button{font:inherit;font-weight:700;background:none;border:none;color:var(--fg);cursor:pointer;padding:.2rem .3rem;border-radius:6px}
+#fe-photon-bandgap .tt .sel{background:var(--soft)}
+#fe-photon-bandgap .tt .y{color:var(--accent);font-weight:800}#fe-photon-bandgap .tt .p{color:var(--accent2);font-weight:800}#fe-photon-bandgap .tt .n{color:var(--muted)}
+@media (max-width:560px){#fe-photon-bandgap{font-size:15px}#fe-photon-bandgap .ctl{grid-template-columns:1fr 66px}#fe-photon-bandgap .ctl label{grid-column:1/-1}}
+</style>
+<section class="widget" aria-labelledby="fe-photon-bandgap-w1-t">
+  <h3 id="fe-photon-bandgap-w1-t">من الفوتون إلى زوج إلكترون–فجوة</h3>
+  <p class="hint">غيّر لون الضوء وفجوة الطاقة للمادة. هل يكفي الفوتون ليقفز الإلكترون؟ وماذا يحدث للطاقة الزائدة؟</p>
+  <div class="row" role="group" aria-label="لون الضوء">
+    <button class="chip" data-e="1.0" data-c="#b45309">تحت الحمراء (1.0 eV)</button>
+    <button class="chip" data-e="1.9" data-c="#e53e3e">حمراء (1.9 eV)</button>
+    <button class="chip on" data-e="2.3" data-c="#2f9e44">خضراء (2.3 eV)</button>
+    <button class="chip" data-e="2.8" data-c="#2f6fdd">زرقاء (2.8 eV)</button>
+  </div>
+  <div class="ctl"><label for="fe-photon-bandgap-w1eg">فجوة الطاقة للمادة E<sub>G</sub></label><input id="fe-photon-bandgap-w1eg" type="range" min="1" max="3" step="0.05" value="1.5"><output id="fe-photon-bandgap-w1egO"></output></div>
+  <div class="stage"><svg id="fe-photon-bandgap-w1svg" viewBox="0 0 680 300" role="img" aria-label="رسم يوضح فوتوناً يرفع إلكتروناً من الطابق السفلي إلى العلوي ويترك فجوة"></svg></div>
+  <div class="stats" id="fe-photon-bandgap-w1stats"></div>
+  <p class="expl" id="fe-photon-bandgap-w1ex" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+'use strict';
+const EMB=document.getElementById('fe-photon-bandgap');
+const $=id=>document.getElementById(id);
+const f2=v=>(+v).toFixed(2);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const stats=(el,arr)=>{el.innerHTML=arr.map(a=>`<div class="stat"><small>${a[0]}</small><span>${a[1]}</span></div>`).join('')};
+const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
+function va(x,ya,yb,c,w){
+  w=w||2;const L=Math.abs(yb-ya);
+  if(L<14) return `<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="${c}" stroke-width="${w}"/>`;
+  return `<line x1="${x}" x2="${x}" y1="${ya+8}" y2="${yb-8}" stroke="${c}" stroke-width="${w}"/>`+
+   `<polygon points="${x-5},${yb-9} ${x+5},${yb-9} ${x},${yb}" fill="${c}"/>`+
+   `<polygon points="${x-5},${ya+9} ${x+5},${ya+9} ${x},${ya}" fill="${c}"/>`;
+}
+(function(){
+  const svg=$('fe-photon-bandgap-w1svg');let E=2.3,col='#2f9e44';
+  function render(){
+    const eg=+$('fe-photon-bandgap-w1eg').value,s=56,yV=235,yC=yV-eg*s,absorbed=E>=eg-1e-9;
+    let h='';
+    h+=`<rect x="60" y="${yV}" width="360" height="58" style="fill:var(--blue);fill-opacity:.22"/>`;
+    h+=`<rect x="60" y="${Math.max(2,yC-60)}" width="360" height="${yC-Math.max(2,yC-60)}" style="fill:var(--blue);fill-opacity:.06"/>`;
+    h+=`<line x1="60" x2="420" y1="${yC}" y2="${yC}" stroke="var(--blue)" stroke-width="2.5"/><line x1="60" x2="420" y1="${yV}" y2="${yV}" stroke="var(--blue)" stroke-width="2.5"/>`;
+    h+=`<text x="68" y="${yC-8}" class="tm">الطابق العلوي: نطاق التوصيل (فارغ)</text><text x="68" y="${yV+52}" class="tm">الطابق السفلي: نطاق التكافؤ (ممتلئ)</text>`;
+    h+=va(400,yC,yV,'var(--fg)',2)+`<text x="392" y="${(yC+yV)/2+4}" text-anchor="end" class="t halo">فجوة الطاقة</text>`;
+    // seats
+    for(let c=0;c<6;c++)for(let r=0;r<2;r++){
+      const x=210+c*30,y=yV+20+r*24;
+      if(absorbed&&c===2&&r===0){h+=`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--accent2)" stroke-width="2.5"/>`;}
+      else h+=`<circle cx="${x}" cy="${y}" r="6" style="fill:var(--blue);fill-opacity:.8"/>`;
+    }
+    // photon arrow
+    const yTop=yV-E*s;
+    h+=`<line x1="130" x2="130" y1="${yV}" y2="${yTop+8}" stroke="${col}" stroke-width="3.5"/><polygon points="125,${yTop+10} 135,${yTop+10} 130,${yTop}" fill="${col}"/>`;
+    h+=`<text x="120" y="${yV-12}" text-anchor="end" class="t" style="fill:${col}">فوتون ${f2(E)} eV</text>`;
+    if(absorbed){
+      h+=`<circle cx="270" cy="${yC-20}" r="8" style="fill:var(--blue)"/><text x="270" y="${yC-16}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">−</text>`;
+      h+=`<path d="M270 ${yV+16} C 300 ${yV-40}, 300 ${yC+30}, 270 ${yC-10}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+      h+=`<text x="270" y="${yV+44}" text-anchor="middle" class="tm" style="fill:var(--accent2)">فجوة</text>`;
+      if(E-eg>0.02){
+        let zz='';const n=8,y1=yTop+6,y2=yC;for(let i=0;i<=n;i++){zz+=`${160+(i%2?9:-9)},${y1+(y2-y1)*i/n} `;}
+        h+=`<polyline points="${zz}" fill="none" stroke="#e53e3e" stroke-width="2"/><text x="176" y="${(yTop+yC)/2}" class="tm" style="fill:#e53e3e">حرارة ضائعة</text>`;
+      }
+    } else {
+      h+=`<text x="136" y="${yTop-6}" class="t" style="fill:#e53e3e">✗ لا يكفي</text>`;
+    }
+    svg.innerHTML=h;
+    stats($('fe-photon-bandgap-w1stats'),[['فجوة المادة (eV)',f2(eg)],['طاقة الفوتون (eV)',f2(E)],['يُستفاد من الفوتون',absorbed?Math.round(eg/E*100)+'%':'0%'],['حرارة ضائعة (eV)',absorbed?f2(E-eg):'—']]);
+    $('fe-photon-bandgap-w1egO').textContent=f2(eg)+' eV';
+    $('fe-photon-bandgap-w1ex').textContent=absorbed?
+      (E-eg<0.05?'امتُص الفوتون وولد زوج إلكترون–فجوة تقريباً بلا هدر: الفوتون والفجوة متوافقان.':'امتُص الفوتون! صعد إلكترون إلى الطابق العلوي وبقيت فجوة في الأسفل. لكن الطاقة الزائدة عن الفجوة ضاعت حرارة.'):
+      'طاقة الفوتون أقل من فجوة المادة: لا يستطيع الإلكترون القفز، فيعبر الضوء المادة كأنها شفافة ولا يُنتَج شيء.';
+  }
+  EMB.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{E=+b.dataset.e;col=b.dataset.c;setOn(EMB.querySelectorAll('[data-e]'),x=>x===b);render();}));
+  $('fe-photon-bandgap-w1eg').addEventListener('input',render);render();
+})();
+})();
+</script>
+</div>
+<!-- ===== نهاية: من الفوتون إلى زوج إلكترون–فجوة ===== -->
+
+</body>
+</html>
