@@ -8,8 +8,7 @@ try { R.setKatex(require('katex')); require('katex/dist/contrib/mhchem.js'); } c
 const root = new URL('../', import.meta.url);
 const list = [];
 const page = (a) => R.articleHtml(a)
-  .replaceAll(`${R.SITE}/articles/${a.slug}.html`, `${R.SITE}/guide/${a.slug}.html`)
-  .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">');
+  .replaceAll(`${R.SITE}/articles/${a.slug}.html`, `${R.SITE}/guide/${a.slug}.html`);
 fs.mkdirSync(new URL('guide/', root), { recursive: true });
 for (const f of fs.readdirSync(new URL('content/guide/', root)).sort()) {
   const [, head, body] = fs.readFileSync(new URL('content/guide/' + f, root), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
