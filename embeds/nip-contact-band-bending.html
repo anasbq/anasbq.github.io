@@ -62,7 +62,7 @@
 @media (max-width:560px){#fe-nip-contact-band-bending{font-size:15px}#fe-nip-contact-band-bending .ctl{grid-template-columns:1fr 66px}#fe-nip-contact-band-bending .ctl label{grid-column:1/-1}}
 </style>
 <section class="widget" aria-labelledby="fe-nip-contact-band-bending-w3-t">
-  <h3 id="fe-nip-contact-band-bending-w3-t">عندما تتلامس الطبقات: الإلكترونات تتعادل في المنسوب</h3>
+  <h3 id="fe-nip-contact-band-bending-w3-t">عندما تتلامس الطبقات: الإلكترونات تتعادل في مستوى فيرمي</h3>
   <p class="hint">قرّب الطبقات من بعضها. الخط الأخضر المتقطع هو E<sub>F</sub>، والخط الرمادي المتقطع هو E<sub>VAC</sub></p>
   <div class="ctl"><label for="fe-nip-contact-band-bending-w3u">تلامس الطبقات</label><input id="fe-nip-contact-band-bending-w3u" type="range" min="0" max="100" step="1" value="0"><output id="fe-nip-contact-band-bending-w3uO"></output></div>
   <div class="stage"><svg id="fe-nip-contact-band-bending-w3svg" viewBox="0 0 700 380" role="img" aria-label="ثلاث طبقات n وi وp يتساوى فيها مستوى فيرمي عند التلامس فتنحني النطاقات"></svg></div>
@@ -116,9 +116,9 @@ function va(x,ya,yb,c,w){
     const full=u>.95;
     stats($('fe-nip-contact-band-bending-w3stats'),[['WF للطبقة n (eV)',f2(N.wf)],['WF للطبقة p (eV)',f2(P.wf)],['الجهد المدمج V_bi (eV)',full?f2(P.wf-N.wf):'—']]);
     $('fe-nip-contact-band-bending-w3uO').textContent=Math.round(u*100)+'%';
-    $('fe-nip-contact-band-bending-w3ex').textContent=u<.05?'قبل التلامس: لكل مادة منسوبها الخاص (الخط الأخضر). منسوب n أعلى (دالة شغل صغيرة) ومنسوب p أدنى (دالة شغل كبيرة). الخط الرمادي المتقطع مستوى الفراغ المشترك افتراضاً.':
-      !full?'أثناء التقارب: المنسوبان يتساويان تدريجياً، فتتحرك الطبقات بالنسبة لبعضها وتنحني النطاقات في الطبقة الوسطى.':
-      'تلامس كامل: صار منسوب فيرمي واحداً. ولأن موضع الطابقين بالنسبة لمستوى الفراغ المحلي ثابت لكل مادة، انحنى مستوى الفراغ وانحنى معه كل شيء: انحدار بارتفاع V_bi = WF_p − WF_n يهبط نحو n ويرتفع نحو p.';
+    $('fe-nip-contact-band-bending-w3ex').textContent=u<.05?'قبل التلامس: لكل مادة مستوى فيرمي خاص بها (الخط الأخضر). مستوى فيرمي  n أعلى (دالة شغل صغيرة) ومستوى فيرمي p أدنى (دالة شغل كبيرة). الخط الرمادي المتقطع مستوى الفراغ المشترك افتراضاً.':
+      !full?'أثناء التقارب: مستويات فيرمي تتساوى تدريجياً، فتتحرك الطبقات بالنسبة لبعضها وتنحني النطاقات في الطبقة الوسطى.':
+      'تلامس كامل: صار مستوى فيرمي فيرمي واحداً. ولأن موضع نطاقات الطاقة بالنسبة لمستوى الفراغ ثابت لكل مادة، انحنى مستوى الفراغ وانحنى معه كل شيء: انحدار بارتفاع V_bi = WF_p − WF_n يهبط نحو n ويرتفع نحو p.';
   }
   sl.addEventListener('input',render);render();
 })();
