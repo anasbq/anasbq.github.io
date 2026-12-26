@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التطعيم: من p إلى n: رسم تفاعلي</title>
-<meta name="description" content="رسم تفاعلي لأثر التطعيم على عدد الإلكترونات والفجوات وموضع مستوى فيرمي ودالة الشغل. إعداد أنس بلغيث.">
+<meta name="description" content="رسم تفاعلي لأثر التطعيم على عدد الإلكترونات والفراغات وموضع مستوى فيرمي ودالة الشغل.">
 <link rel="canonical" href="https://anasbq.github.io/embeds/doping-n-p.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@
 </style>
 <section class="widget" aria-labelledby="fe-doping-n-p-w2-t">
   <h3 id="fe-doping-n-p-w2-t">التطعيم: من p إلى n</h3>
-  <p class="hint">حرّك الشريط من p إلى n وراقب الإلكترونات (الدوائر الزرقاء) والفجوات (الحلقات البرتقالية) ومنسوب فيرمي</p>
+  <p class="hint">حرّك الشريط من p إلى n وراقب الإلكترونات (الدوائر الزرقاء) والفراغات (الحلقات البرتقالية) ومستوى فيرمي</p>
   <div class="ctl"><label for="fe-doping-n-p-w2t">نوع التطعيم</label><input id="fe-doping-n-p-w2t" type="range" min="0" max="100" step="1" value="50"><output id="fe-doping-n-p-w2tO"></output></div>
   <div class="stage"><svg id="fe-doping-n-p-w2svg" viewBox="0 0 680 320" role="img" aria-label="مخطط نطاقات يتحرك فيه مستوى فيرمي بحسب نوع التطعيم"></svg></div>
   <div class="stats" id="fe-doping-n-p-w2stats"></div>
@@ -112,7 +112,7 @@ function va(x,ya,yb,c,w){
     $('fe-doping-n-p-w2tO').textContent=t<.35?'p':t>.65?'n':'~';
     $('fe-doping-n-p-w2ex').textContent=t<.35?'نوع p: ذرات "طامعة" أخذت إلكترونات من الطابق السفلي فكثرت الفجوات. منسوب فيرمي نزل قرب سقف الطابق السفلي، فكبرت دالة الشغل.':
       t>.65?'نوع n: ذرات "كريمة" أضافت إلكترونات فامتلأ بها الطابق العلوي. منسوب فيرمي ارتفع قرب قاعه، فصغرت دالة الشغل.':
-      'شبه موصل نقي: القليل جداً من الإلكترونات والفجوات، والمنسوب في المنتصف تقريباً. الورقة تقول: دالة الشغل هنا قيمة تقع بين EA وIE.';
+      'شبه موصل نقي: القليل جداً من الإلكترونات والفراغات، ومستوى فيرمي في المنتصف تقريباً.';
   }
   sl.addEventListener('input',render);render();
 })();
