@@ -34,6 +34,7 @@
 <body>
 <main><div class="wrap">
   <h1 class="adm-h1">تعديل الصفحات</h1>
+  <div id="mdwarn" class="adm-note" hidden style="margin-bottom:12px;padding:12px 14px;border:1px solid #E0B25A;background:#FFF6E0;border-radius:10px;font-size:14px;line-height:1.8;"></div>
   <p class="adm-lead" style="margin-bottom:16px;">اختر صفحة، ثم اضغط على أي نص فيها واكتب مباشرة. اضغط على عنصر لتحديده، ثم استخدم الأزرار لتكراره أو حذفه أو نقله أو تغيير صورته. لا يُنشر شيء قبل «حفظ ونشر».</p>
 
   <div class="bar">
@@ -61,14 +62,15 @@
     <span class="sep"></span>
     <button data-a="addp" data-need="any" title="أضف فقرة جديدة بعد العنصر المحدد">+ فقرة</button>
     <button data-a="addh" data-need="any" title="أضف عنواناً بعد العنصر المحدد">+ عنوان</button>
-    <button data-a="addimg" data-need="any" title="أضف صورة بعد العنصر المحدد">+ صورة</button>
+    <button data-a="addimg" title="اختر صورة (أو أكثر) من جهازك. يمكنك أيضاً سحبها وإفلاتها في الصفحة أو لصقها بـ Ctrl+V">+ صورة</button>
+    <button data-a="addembed" title="أدرج رسماً تفاعلياً من مجلد embeds أو ارفع ملف HTML جديداً">+ رسم تفاعلي</button>
     <button data-a="img" data-need="img" title="استبدل الصورة المحددة">تغيير الصورة</button>
     <button data-a="alt" data-need="img" title="الوصف الذي يقرؤه قارئ الشاشة ومحركات البحث">وصف الصورة</button>
   </div>
   <div class="crumbs" id="crumbs">اضغط على أي عنصر في الصفحة لتحديده.</div>
   <iframe class="frame" id="frame" sandbox="allow-same-origin" title="الصفحة قيد التعديل"></iframe>
-  <p class="muted hint">الأجزاء التفاعلية (مثل الرسم التفاعلي في الصفحة الرئيسية) لا تعمل داخل المحرر لكنها تبقى كما هي بعد الحفظ.</p>
-  <input type="file" id="file" accept="image/*" hidden>
+  <p class="muted hint">لإضافة صورة: اسحبها من مجلدك وأفلتها في المكان الذي تريده من الصفحة، أو الصقها (Ctrl+V)، أو اضغط «+ صورة». إن أفلتّها فوق صورة موجودة استبدلتها. الأجزاء التفاعلية (مثل الرسم التفاعلي في الصفحة الرئيسية) لا تعمل داخل المحرر لكنها تبقى كما هي بعد الحفظ.</p>
+  <input type="file" id="file" accept="image/*" multiple hidden>
 </div></main>
 
 <script src="admin.js"></script>
@@ -110,7 +112,7 @@
   /* ---------- load a page into the editor ---------- */
   function b64utf8(b){ return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')), function(c){ return c.charCodeAt(0); })); }
   function load(p){
-    path = p; sel = null; undoStack = []; uploads = {}; setDirty(false); crumbs();
+    path = p; sel = null; undoStack = []; uploads = {}; setDirty(false); crumbs(); mdWarn(p);
     $('page').value = p;
     $('view').href = Admin.SITE+'/'+p;
     window.history.replaceState(null,'','?path='+encodeURIComponent(p));
@@ -123,10 +125,26 @@
       var base = Admin.SITE+'/'+Admin.enc(p);
       var inject = '<base id="__cms_base" href="'+base+'">'+
         '<style id="__cms_style">[data-cms-sel]{outline:2px solid #2F6F6A !important;outline-offset:3px;}'+
-        'html{scroll-behavior:auto !important;} a{cursor:text;} img{cursor:pointer;}</style>';
+        'html{scroll-behavior:auto !important;} a{cursor:text;} img{cursor:pointer;}'+
+        'figure[data-embed] iframe{display:none !important;}'+
+        'figure[data-embed]{margin:0;}'+
+        'figure[data-embed]::before{content:"◈ رسم تفاعلي: " attr(data-title) " — يعمل بعد النشر";display:block;padding:26px 16px;border:2px dashed #2F6F6A;border-radius:12px;background:#EAF2F0;color:#2F6F6A;font:600 15px/1.6 sans-serif;text-align:center;}'+
+        '[data-cms-drop]{outline:3px dashed #2F6F6A !important;outline-offset:4px;background-color:rgba(47,111,106,.08) !important;}</style>';
       frame.onload = ready;
       frame.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function(m){ return m+inject; }) : inject+html;
     }).catch(function(e){ Admin.toast(e.message,'err'); });
+  }
+
+  /* articles built from Markdown are regenerated from the .md, so edits made here would be lost on the next build */
+  function mdWarn(p){
+    var box = $('mdwarn'); box.hidden = true;
+    var m = p.match(/^(en\/)?articles\/([^\/]+)\.html$/); if(!m) return;
+    var md = 'content/articles/'+(m[1]?'en/':'')+m[2]+'.md';
+    Admin.head().then(function(h){ return Admin.exists(md, h.sha); }).then(function(ok){
+      if(!ok || path!==p) return;
+      box.innerHTML = '<b>تنبيه:</b> هذه المقالة تُبنى من ملف Markdown، فأي تعديل هنا سيُستبدل عند تحديث الملف. لإضافة الصور والرسوم التفاعلية بشكل دائم عدّلها من <a href="new.html?edit='+encodeURIComponent(md)+'"><b>محرر المقالات</b></a>.';
+      box.hidden = false;
+    }).catch(function(){});
   }
 
   function ready(){
@@ -139,10 +157,11 @@
       select(t.tagName==='IMG' ? t : block(t));
     }, true);
     doc.addEventListener('input', function(){ setDirty(true); });
-    /* paste as plain text so copied fonts and colours never enter the page */
+    /* paste: images go in as images; text goes in as plain text so copied fonts and colours never enter the page */
     doc.addEventListener('paste', function(e){
       var cd = e.clipboardData; if(!cd) return;
-      if(!cd.getData('text/plain') && cd.files && cd.files.length) { e.preventDefault(); return; }
+      var imgs = Admin.clipFiles(cd).filter(Admin.isImage);
+      if(imgs.length){ e.preventDefault(); insertImages(imgs, fallbackAnchor(), null); return; }
       e.preventDefault();
       snap();
       cd.getData('text/plain').replace(/\r/g,'').split(/\n+/).filter(function(x){ return x.trim(); }).forEach(function(line, i){
@@ -151,10 +170,39 @@
       });
       setDirty(true);
     });
+    /* drag & drop of files from the computer */
+    var dropEl = null;
+    function clearDrop(){ if(dropEl){ dropEl.removeAttribute('data-cms-drop'); dropEl = null; } }
+    function targetAt(e){
+      var t = doc.elementFromPoint(e.clientX, e.clientY);
+      if(!t || t===doc.documentElement || t===doc.body) return null;
+      return t.tagName==='IMG' ? t : block(t);
+    }
+    doc.addEventListener('dragover', function(e){
+      if(!Admin.hasFiles(e)) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
+      var t = targetAt(e);
+      if(t!==dropEl){ clearDrop(); if(t){ dropEl = t; t.setAttribute('data-cms-drop',''); } }
+    });
+    doc.addEventListener('dragleave', function(e){ if(!e.relatedTarget) clearDrop(); });
+    doc.addEventListener('drop', function(e){
+      if(!Admin.hasFiles(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      var t = targetAt(e); clearDrop();
+      handleFiles([].slice.call(e.dataTransfer.files), t);
+    });
     doc.addEventListener('keydown', function(e){
       if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){ e.preventDefault(); save(); }
     });
   }
+
+  /* a file dropped outside the page area must not make the browser open it and lose the edits */
+  window.addEventListener('dragover', function(e){ if(Admin.hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('drop', function(e){
+    if(!Admin.hasFiles(e)) return;
+    e.preventDefault();
+    if(doc) handleFiles([].slice.call(e.dataTransfer.files), null);
+  });
 
   function block(el){
     while(el && el!==doc.body && !BLOCK.test(el.tagName) && !(el.tagName==='A' && /display:\s*flex/.test(el.getAttribute('style')||''))) el = el.parentElement;
@@ -221,7 +269,19 @@
     var any = near || doc.querySelector('main '+tag+', section '+tag+', article '+tag);
     return any ? any.getAttribute('style') || fallback : fallback;
   }
+  /* where new content goes when nothing usable is selected: the caret's block, else the end of the article */
+  function fallbackAnchor(){
+    if(sel && sel.isConnected && sel.parentNode) return sel;
+    var s0 = doc.getSelection(), n = s0 && s0.anchorNode;
+    if(n && doc.body.contains(n)){ var el = n.nodeType===1 ? n : n.parentElement, b = el && block(el); if(b && b.parentNode) return b; }
+    var host = doc.querySelector('article > div, article, main') || doc.body;
+    var kids = [].filter.call(host.children, function(c){ return !/^(SCRIPT|STYLE)$/.test(c.tagName); });
+    return kids.length ? kids[kids.length-1] : host;
+  }
   function after(el, node){
+    if(!el || !el.isConnected || !el.parentNode) el = fallbackAnchor();
+    if(el===doc.body || !el.parentNode){ doc.body.appendChild(node); return; }
+    if(el.tagName==='ARTICLE' || el.tagName==='MAIN'){ el.appendChild(node); return; }
     /* keep the source tidy: copy the indentation that precedes el */
     var ws = el.previousSibling && el.previousSibling.nodeType===3 ? (el.previousSibling.textContent.match(/\n[ \t]*$/)||[''])[0] : '';
     el.parentNode.insertBefore(node, el.nextSibling);
@@ -232,16 +292,58 @@
     var s = doc.getSelection(); s.removeAllRanges(); s.addRange(r);
     frame.contentWindow.focus();
   }
-  function pickImage(cb){ pendingImg = cb; $('file').value=''; $('file').click(); }
-  $('file').addEventListener('change', function(){
-    var f = this.files[0]; if(!f || !pendingImg) return;
-    if(f.size > 15*1024*1024){ Admin.toast('الصورة كبيرة جداً (أكثر من ١٥ ميغابايت).','err'); return; }
-    Admin.fileToBase64(f).then(function(x){
-      var key = 'u'+Date.now();
-      uploads[key] = { path: Admin.imageName(f, x.type), base64: x.base64 };
-      pendingImg('data:'+x.type+';base64,'+x.base64, key);
-      pendingImg = null; setDirty(true);
+  var IMG_STYLE = 'width: 100%; height: auto; border-radius: 14px; border: 1px solid #E4E0D3; display: block;';
+  var replaceTarget = null;
+  /* the one way images enter the page: pick, drop or paste all end here */
+  function insertImages(files, anchor, replaceImg){
+    return Admin.readImages(files).then(function(list){
+      if(!list.length){ return; }
+      snap();
+      var at = anchor, last = null;
+      list.forEach(function(x, i){
+        var key = 'u'+Date.now()+'_'+i+'_'+Math.floor(Math.random()*1e4);
+        uploads[key] = { path:x.path, base64:x.base64 };
+        if(replaceImg && i===0 && replaceImg.isConnected){
+          replaceImg.src = x.dataUrl; replaceImg.removeAttribute('srcset'); replaceImg.setAttribute('data-cms-upload', key); last = replaceImg; return;
+        }
+        var img = doc.createElement('img');
+        img.src = x.dataUrl; img.setAttribute('data-cms-upload', key); img.alt = '';
+        img.setAttribute('style', IMG_STYLE);
+        after(at, img); at = img; last = img;
+      });
+      select(last); last.scrollIntoView({block:'center'}); setDirty(true);
+      Admin.toast(list.length>1 ? 'أُضيفت '+list.length+' صور. اضغط «حفظ ونشر» لرفعها.' : 'أُضيفت الصورة. اضغط «وصف الصورة» لكتابة وصفها ثم «حفظ ونشر».');
     }).catch(function(e){ Admin.toast(e.message,'err'); });
+  }
+  function insertEmbed(e, anchor){
+    snap();
+    var tmp = doc.createElement('div');
+    tmp.innerHTML = Admin.embedFigure(Admin.relFrom(path, e.path), e.title, e.slug);
+    var fig = tmp.firstChild;
+    after(anchor, fig); select(fig); fig.scrollIntoView({block:'center'}); setDirty(true);
+    Admin.toast('أُدرج الرسم «'+e.title+'». يظهر تفاعلياً بعد «حفظ ونشر».');
+  }
+  /* files dropped on the page: images, or .html files (interactive figures) */
+  function handleFiles(files, target){
+    var imgs = files.filter(Admin.isImage), htmls = files.filter(Admin.isHtmlFile);
+    if(!imgs.length && !htmls.length){ Admin.toast('هذا النوع من الملفات غير مدعوم. أفلت صورة أو ملف HTML.','err'); return; }
+    var anchor = target || fallbackAnchor();
+    if(imgs.length){
+      var rep0 = (target && target.tagName==='IMG' && imgs.length===1) ? target : null;
+      insertImages(imgs, anchor, rep0);
+    }
+    if(htmls.length){
+      Admin.toast('جارٍ رفع الرسم التفاعلي…');
+      Admin.listEmbeds().then(function(l){ return Admin.uploadEmbeds(htmls, l.map(function(x){ return x.slug; })); }).then(function(up){
+        up.forEach(function(u){ insertEmbed(u, anchor); });
+      }).catch(function(e){ Admin.toast(e.message,'err'); });
+    }
+  }
+  $('file').addEventListener('change', function(){
+    var files = [].slice.call(this.files); this.value = '';
+    if(!files.length) return;
+    var rt = replaceTarget; replaceTarget = null;
+    insertImages(rt ? files.slice(0,1) : files, rt || fallbackAnchor(), rt);
   });
 
   var ACT = {
@@ -282,20 +384,12 @@
       h.setAttribute('style', styleLike('h3','margin: 0; font-size: 19px; color: #1B1F1E;'));
       h.textContent = 'عنوان جديد'; after(sel, h); select(h); selectText(h);
     },
-    addimg: function(){
-      var target = sel;
-      pickImage(function(src, key){
-        snap(); var img = doc.createElement('img');
-        img.src = src; img.setAttribute('data-cms-upload', key);
-        img.alt = prompt('وصف قصير للصورة (لمن لا يراها):','') || '';
-        img.setAttribute('style','width: 100%; height: auto; border-radius: 14px; border: 1px solid #E4E0D3; display: block;');
-        after(target, img); select(img);
-      });
+    addimg: function(){ replaceTarget = null; $('file').click(); },
+    addembed: function(){
+      var anchor = fallbackAnchor();
+      Admin.pickEmbed().then(function(e){ if(e){ insertEmbed(e, anchor); crumbs(); } });
     },
-    img: function(){
-      var img = sel;
-      pickImage(function(src, key){ snap(); img.src = src; img.setAttribute('data-cms-upload', key); select(img); });
-    },
+    img: function(){ replaceTarget = sel; $('file').click(); },
     clean: function(){
       snap();
       [].slice.call(sel.querySelectorAll('span,font')).forEach(function(x){
@@ -325,7 +419,7 @@
     b.addEventListener('click', function(){
       if(!doc) return;
       ACT[b.getAttribute('data-a')]();
-      if(b.getAttribute('data-a')!=='undo' && !/^(img|addimg)$/.test(b.getAttribute('data-a'))) setDirty(true);
+      if(b.getAttribute('data-a')!=='undo' && !/^(img|addimg|addembed)$/.test(b.getAttribute('data-a'))) setDirty(true);
       crumbs();
     });
   });

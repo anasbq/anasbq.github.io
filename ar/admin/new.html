@@ -52,6 +52,9 @@
   .toolbar button:hover,.toolbar select:hover{border-color:var(--accent);color:var(--accent-dark);}
   .toolbar .sep{width:1px;background:var(--line);margin:2px;}
   .toolbar + textarea{border-radius:0 0 8px 8px;}
+  .dropping{outline:3px dashed var(--accent);outline-offset:2px;background:#EAF2F0;}
+  .busy{opacity:.6;pointer-events:none;}
+  #editbar{margin:0 0 14px;padding:10px 14px;border:1px solid #BBD3CF;background:#EAF2F0;border-radius:10px;font-size:14px;line-height:1.8;}
   .slugnote{font-size:13px;color:var(--ink-3);margin-top:6px;min-height:1em;}
   details summary{cursor:pointer;font-weight:600;color:var(--ink-2);}
   @media (max-width:900px){ .two{grid-template-columns:1fr;} }
@@ -61,7 +64,8 @@
 <body>
 
 <main><div class="wrap">
-  <h1 class="adm-h1">مقالة جديدة</h1>
+  <h1 class="adm-h1" id="h1">مقالة جديدة</h1>
+  <div id="editbar" hidden></div>
   <p class="adm-lead">اكتب المقالة واضغط «نشر»: تُضاف صفحتها إلى الموقع، وبطاقتها أعلى قائمة المقالات، وتدخل ملف RSS، كل ذلك في تعديل واحد على GitHub. يظهر التغيير على الموقع خلال دقيقة أو دقيقتين. المسودة تُحفَظ تلقائياً في هذا المتصفح.</p>
 
   <div class="two">
@@ -104,7 +108,9 @@
         <button type="button" data-act="ol" title="قائمة مرقمة">1. قائمة</button>
         <button type="button" data-act="quote" title="اقتباس">❝ اقتباس</button>
         <button type="button" data-act="link" title="رابط">رابط</button>
-        <button type="button" data-act="img" title="صورة من رابط">صورة</button>
+        <button type="button" data-act="img" title="اختر صورة (أو أكثر) من جهازك. يمكنك أيضاً سحبها وإفلاتها في المربع أو لصقها">+ صورة</button>
+        <button type="button" data-act="imgurl" title="صورة من رابط على الإنترنت">صورة من رابط</button>
+        <button type="button" data-act="embed" title="أدرج رسماً تفاعلياً من مجلد embeds أو ارفع ملف HTML">+ رسم تفاعلي</button>
         <span class="sep"></span>
         <button type="button" data-act="math" title="معادلة داخل السطر">∑ معادلة</button>
         <button type="button" data-act="mathblock" title="معادلة في سطر مستقل في الوسط">معادلة مستقلة</button>
@@ -121,7 +127,9 @@
         <button type="button" data-act="sources" title="قسم المصادر في آخر المقالة">المصادر</button>
       </div>
       <textarea id="body"></textarea>
+      <input type="file" id="imgfile" accept="image/*" multiple hidden>
       <div class="help">
+        <b>الصور:</b> اسحب صورة من مجلدك وأفلتها داخل المربع، أو الصقها (Ctrl+V)، أو اضغط «+ صورة». تُرفع فوراً إلى الموقع ويُكتب سطرها في المقالة؛ اكتب وصفها بين القوسين <code>[ ]</code>. ملف HTML يُفلت في المربع يصير رسماً تفاعلياً.<br>
         حدّد نصاً ثم اضغط زراً لتنسيقه، أو اضغط الزر ثم اكتب. الفقرة الجديدة تبدأ بعد سطر فارغ.
         المعادلات تُكتب بصيغة LaTeX، مثل <code>E = mc^2</code> أو <code>\frac{a}{b}</code>،
         والصيغ الكيميائية مثل <code>\ce{2H2 + O2 -> 2H2O}</code> أو <code>\ce{SnO2}</code>.
@@ -252,6 +260,21 @@
     return a;
   }
 
+  /* items uploaded in this session: the preview shows them before the site has rebuilt */
+  var localImg = {}, localEmbed = {};
+  function previewFix(pv){
+    [].forEach.call(pv.querySelectorAll('img'), function(im){
+      var src = im.getAttribute('src')||'';
+      if(localImg[src]) im.setAttribute('src', localImg[src]);
+      else if(/^\//.test(src)) im.setAttribute('src', SITE+src);
+    });
+    [].forEach.call(pv.querySelectorAll('iframe'), function(fr){
+      var src = fr.getAttribute('src')||'';
+      if(localEmbed[src]){ fr.removeAttribute('src'); fr.setAttribute('srcdoc', localEmbed[src]); }
+      else if(/^\//.test(src)) fr.setAttribute('src', SITE+src);
+    });
+  }
+
   var slugTouched = false;
   function render(){
     var a = read(), ar = a.lang==='ar', st = S(a.lang);
@@ -265,12 +288,13 @@
       '<h1 style="margin:0;font-size:clamp(26px,3.5vw,36px);line-height:1.35;'+(ar?'':"font-family:'Fraunces',Georgia,serif;")+'">'+esc(a.title || (ar?'العنوان':'Title'))+'</h1>'+
       (a.summary ? '<p style="'+st.lead+'">'+esc(a.summary)+'</p>' : '')+
       md(a.body || (ar?'ابدأ الكتابة في المربع…':'Start writing…'), a.lang);
+    previewFix(pv);
     if(!ar){
       [].forEach.call(pv.querySelectorAll('h2,h3'), function(h){ h.style.fontFamily="'Fraunces',Georgia,serif"; });
     }
     var d = {}; fields.forEach(function(f){ d[f] = $(f).value; });
     d.slugAuto = !slugTouched; d.draftId = draftId;
-    lsSet(LS_DRAFT, JSON.stringify(d));
+    if(!editPath) lsSet(LS_DRAFT, JSON.stringify(d));
   }
 
   function setMsg(text, kind, html){
@@ -358,7 +382,12 @@
       var url = prompt('رابط الصفحة:', 'https://'); if(!url) return;
       var t = selected() || 'نص الرابط'; insert('['+t+']('+url.trim()+')', 1, 1+t.length);
     },
-    img:   function(){
+    img:   function(){ $('imgfile').click(); },
+    embed: function(){
+      var at = $('body').selectionStart;
+      Admin.pickEmbed().then(function(e){ if(e) putEmbed(e, at); });
+    },
+    imgurl: function(){
       var url = prompt('رابط الصورة:', 'https://'); if(!url) return;
       var alt = prompt('وصف قصير للصورة (يظهر تحتها):', '') || '';
       collapse(); block('!['+alt+']('+url.trim()+')');
@@ -380,6 +409,78 @@
     var v = this.value; this.value = ''; if(v) insert(v);
   });
 
+  /* ---------- images and interactive figures: upload on drop / paste / pick ---------- */
+  function busy(on){ $('body').classList.toggle('busy', !!on); }
+  function putAt(pos, md){
+    var ta = $('body'), v = ta.value;
+    /* caret sits inside the brackets of an image line (waiting for its caption): go after that line instead of splitting it */
+    if(v.slice(pos-2,pos)==='![' && v.slice(pos,pos+2)==='](' ){ var close = v.indexOf(')', pos); if(close>-1) pos = close+1; }
+    ta.focus(); ta.setSelectionRange(pos, pos);
+    block(md);
+  }
+  function putImages(files, pos){
+    var imgs = [].filter.call(files, Admin.isImage);
+    if(!imgs.length) return Promise.resolve();
+    if(!lsGet(LS_TOKEN)){ setMsg('أضف مفتاح GitHub من صفحة الإعدادات أولاً.','err'); return Promise.resolve(); }
+    busy(true); setMsg('جارٍ رفع '+(imgs.length>1?imgs.length+' صور':'الصورة')+'…');
+    return Admin.readImages(imgs).then(function(list){
+      if(!list.length) return;
+      return Admin.uploadImages(list).then(function(){
+        var md = list.map(function(x){ localImg['/'+x.path] = x.dataUrl; return '![]'+'(/'+x.path+')'; }).join('\n\n');
+        putAt(pos, md);
+        /* leave the caret between the brackets of the first image, ready for its caption */
+        var ta = $('body'); var at = ta.value.indexOf(md.slice(0,12), pos);
+        if(at>-1) ta.setSelectionRange(at+2, at+2);
+        setMsg(list.length>1 ? 'رُفعت '+list.length+' صور. اكتب وصف كل صورة بين القوسين [ ].' : 'رُفعت الصورة. اكتب وصفها بين القوسين [ ] ليظهر تحتها.','ok');
+      });
+    }).catch(function(e){ setMsg(e.message||'تعذّر رفع الصورة.','err'); }).then(function(){ busy(false); });
+  }
+  function putEmbed(e, pos){
+    localEmbed['/'+e.path] = e.html || null;
+    if(!e.html) delete localEmbed['/'+e.path];
+    putAt(pos==null ? $('body').selectionStart : pos, Admin.embedFigure('/'+e.path, e.title, e.slug));
+    setMsg('أُدرج الرسم «'+e.title+'». يظهر تفاعلياً في الموقع بعد النشر.','ok');
+  }
+  function putFiles(files, pos){
+    files = [].slice.call(files);
+    var htmls = files.filter(Admin.isHtmlFile);
+    var p = putImages(files, pos);
+    if(!htmls.length) return p;
+    return p.then(function(){
+      busy(true); setMsg('جارٍ رفع الرسم التفاعلي…');
+      return Admin.listEmbeds().then(function(l){ return Admin.uploadEmbeds(htmls, l.map(function(x){ return x.slug; })); }).then(function(up){
+        up.forEach(function(u){ putEmbed(u, $('body').selectionStart); });
+      }).catch(function(e){ setMsg(e.message,'err'); }).then(function(){ busy(false); });
+    });
+  }
+  $('imgfile').addEventListener('change', function(){
+    var f = [].slice.call(this.files); this.value=''; putFiles(f, $('body').selectionStart);
+  });
+  (function(){
+    var ta = $('body');
+    ['dragenter','dragover'].forEach(function(ev){ ta.addEventListener(ev, function(e){
+      if(!Admin.hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect='copy'; ta.classList.add('dropping'); }); });
+    ['dragleave','drop'].forEach(function(ev){ ta.addEventListener(ev, function(){ ta.classList.remove('dropping'); }); });
+    ta.addEventListener('drop', function(e){
+      if(!Admin.hasFiles(e)) return;
+      e.preventDefault(); e.stopPropagation(); /* the window-level handler must not upload it a second time */
+      /* drop position -> caret offset where the browser can tell us; else the current caret */
+      var pos = ta.selectionStart;
+      try{
+        if(document.caretPositionFromPoint){ var cp = document.caretPositionFromPoint(e.clientX, e.clientY); if(cp && cp.offsetNode===ta) pos = cp.offset; }
+      }catch(x){}
+      putFiles(e.dataTransfer.files, pos);
+    });
+    ta.addEventListener('paste', function(e){
+      var f = Admin.clipFiles(e.clipboardData).filter(Admin.isImage);
+      if(!f.length) return;
+      e.preventDefault(); putFiles(f, ta.selectionStart);
+    });
+    /* a file dropped beside the box must not make the browser leave the page */
+    window.addEventListener('dragover', function(e){ if(Admin.hasFiles(e)) e.preventDefault(); });
+    window.addEventListener('drop', function(e){ if(Admin.hasFiles(e)){ e.preventDefault(); putFiles(e.dataTransfer.files, ta.selectionStart); } });
+  })();
+
   /*
    * Saved drafts live in the repo under _drafts/ (GitHub Pages skips folders that start
    * with "_", so they never appear on the site). ?draft=<id> opens one.
@@ -395,10 +496,76 @@
     history.replaceState(null, '', u);
   }
 
+  /* ---------- edit an existing Markdown article: new.html?edit=content/articles/<name>.md ---------- */
+  var editPath = new URLSearchParams(location.search).get('edit'), editSha = null, editFront = null;
+  if(editPath && !/^content\/articles\/(en\/)?[^\/]+\.md$/.test(editPath)) editPath = null;
+  function parseMd(t){
+    var m = t.replace(/^\uFEFF/,'').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    if(!m) return { lines:[], fm:{}, body:t };
+    var fm = {}, lines = m[1].split(/\r?\n/);
+    lines.forEach(function(l){
+      var k = l.match(/^([A-Za-z_]+):\s*(.*)$/); if(!k) return;
+      var v = k[2].trim();
+      if(/^".*"$/.test(v)) v = v.slice(1,-1).replace(/\\"/g,'"').replace(/\\\\/g,'\\');
+      else if(/^'.*'$/.test(v)) v = v.slice(1,-1).replace(/''/g,"'");
+      fm[k[1]] = v;
+    });
+    return { lines:lines, fm:fm, body:m[2].replace(/^\r?\n/,'') };
+  }
+  function ymd(v){ var m = String(v||'').match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ''; }
+  if(editPath){
+    $('h1').textContent = 'تعديل مقالة';
+    $('publish').textContent = 'حفظ التعديلات';
+    $('saveDraft').hidden = true; $('reset').hidden = true;
+    $('slug').disabled = true; $('lang').disabled = true;
+    var eb = $('editbar'); eb.hidden = false; eb.textContent = 'جارٍ فتح الملف…';
+    Admin.head().then(function(h){ return Admin.gh('/contents/'+Admin.enc(editPath)+'?ref='+h.sha); }).then(function(f){
+      editSha = f.sha;
+      var txt = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')), function(c){ return c.charCodeAt(0); }));
+      var P = parseMd(txt); editFront = P;
+      var name = editPath.split('/').pop().replace(/\.md$/,'');
+      $('lang').value = /^content\/articles\/en\//.test(editPath) ? 'en' : 'ar';
+      $('title').value = P.fm.title || ''; $('summary').value = P.fm.summary || '';
+      $('date').value = ymd(P.fm.date) || today(); $('slug').value = P.fm.slug || name; slugTouched = true;
+      $('body').value = P.body.replace(/\s+$/,'');
+      eb.innerHTML = 'تعدّل الآن الملف <code dir="ltr">'+esc(editPath)+'</code>. عند «حفظ التعديلات» تُعاد بناء الصفحة تلقائياً خلال دقيقة أو دقيقتين. المعاينة هنا مبسّطة: لا تُظهر المراجع <code dir="ltr">[@…]</code> ولا الصور بصيغة <code dir="ltr">![[…]]</code>. <a href="articles.html">رجوع</a>';
+      render();
+    }).catch(function(e){ eb.textContent = e.message; eb.style.color = 'var(--warn)'; });
+  }
+  function saveEdit(){
+    var a = read();
+    if(!a.title || !a.summary || !a.body){ setMsg('العنوان والملخص والنص كلها مطلوبة.','err'); return; }
+    if(!editFront || !editSha){ setMsg('لم يُفتح الملف بعد. انتظر لحظة.','err'); return; }
+    if(!lsGet(LS_TOKEN)){ setMsg('أضف مفتاح GitHub من صفحة الإعدادات أولاً.','err'); return; }
+    var lines = editFront.lines.map(function(l){
+      if(/^title:/.test(l)) return 'title: '+R.yamlStr(a.title);
+      if(/^summary:/.test(l)) return 'summary: '+R.yamlStr(a.summary);
+      if(/^date:/.test(l)) return 'date: '+a.date;
+      return l;
+    });
+    ['title','summary','date'].forEach(function(k){
+      if(!lines.some(function(l){ return new RegExp('^'+k+':').test(l); }))
+        lines.push(k==='date' ? 'date: '+a.date : k+': '+R.yamlStr(a[k]));
+    });
+    var out = '---\n'+lines.join('\n')+'\n---\n\n'+a.body.replace(/\s+$/,'')+'\n';
+    var btn = $('publish'); btn.disabled = true; setMsg('جارٍ الحفظ…');
+    Admin.commit(function(h){
+      return Admin.gh('/contents/'+Admin.enc(editPath)+'?ref='+h.sha).then(function(f){
+        if(f.sha !== editSha) throw new Error('تغيّر هذا الملف على الموقع منذ فتحته. أعد تحميل الصفحة ثم عدّل مجدداً.');
+        return [{ path:editPath, content:out }];
+      });
+    }, 'تعديل مقالة: '+a.title).then(function(){
+      return Admin.gh('/contents/'+Admin.enc(editPath)+'?ref='+Admin.BRANCH);
+    }).then(function(f){
+      editSha = f.sha;
+      setMsg('حُفظت التعديلات. تظهر على الموقع بعد إعادة بناء المقالة (دقيقة أو دقيقتين).','ok');
+    }).catch(function(e){ setMsg(e.message||'حدث خطأ غير متوقع.','err'); }).then(function(){ btn.disabled = false; });
+  }
+
   /* restore the last session in this browser */
-  var wanted = new URLSearchParams(location.search).get('draft');
+  var wanted = editPath ? null : new URLSearchParams(location.search).get('draft');
   try{
-    var saved = JSON.parse(lsGet(LS_DRAFT) || 'null');
+    var saved = editPath ? null : JSON.parse(lsGet(LS_DRAFT) || 'null');
     if(saved && (!wanted || saved.draftId===wanted)){ fill(saved); draftId = saved.draftId || null; }
   }catch(e){}
   if(draftId && !wanted) showDraftUrl();
@@ -440,6 +607,7 @@
   });
 
   $('publish').addEventListener('click', function(){
+    if(editPath){ saveEdit(); return; }
     var a = read();
     if(!lsGet(LS_TOKEN)){ setMsg('أضف مفتاح GitHub من صفحة الإعدادات أولاً.','err'); return; }
     if(!a.title || !a.summary || !a.body){ setMsg('العنوان والملخص والنص كلها مطلوبة.','err'); return; }

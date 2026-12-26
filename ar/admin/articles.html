@@ -59,7 +59,7 @@
 <script>
 (function(){
   Admin.layout('articles');
-  var $ = Admin.$, esc = Admin.esc, rows = [], drafts = [], filter = 'all';
+  var $ = Admin.$, esc = Admin.esc, rows = [], drafts = [], filter = 'all', mds = {};
   var hasToken = !!Admin.ls.get(Admin.KEYS.gh);
 
   function parseFeed(xmlText){
@@ -77,12 +77,14 @@
     Admin.head().then(function(h){
       return Promise.all([ Admin.tree(h.sha), Admin.raw('feed.xml',h.sha), Admin.raw('feed-en.xml',h.sha) ]);
     }).then(function(x){
+      x[0].forEach(function(f){ if(f.type==='blob' && /^content\/articles\/(en\/)?[^\/]+\.md$/.test(f.path)) mds[f.path] = 1; });
       var feed = Object.assign({}, parseFeed(x[1]), parseFeed(x[2]));
       rows = x[0].filter(function(f){ return f.type==='blob' && /^(en\/)?articles\/[^\/]+\.html$/.test(f.path); })
         .map(function(f){
           var fe = feed[f.path];
           return { path:f.path, lang:Admin.langOf(f.path), title: fe ? fe.title : f.path.split('/').pop().replace(/\.html$/,'').replace(/[-_]/g,' '),
-                   date: fe ? fe.date : null, listed: !!fe };
+                   date: fe ? fe.date : null, listed: !!fe,
+                   md: (function(){ var m = 'content/articles/'+(Admin.langOf(f.path)==='en'?'en/':'')+f.path.split('/').pop().replace(/\.html$/,'.md'); return mds[m] ? m : ''; })() };
         })
         .sort(function(a,b){ return (b.date||0) - (a.date||0); });
       render();
@@ -107,7 +109,9 @@
         '<td class="muted" style="white-space:nowrap;">'+date+'</td>'+
         '<td>'+(x.listed ? '<span class="pill">منشورة</span>' : '<span class="pill gray">مخفية</span>')+'</td>'+
         '<td class="actions" style="text-align:left;">'+
-          '<a class="btn ghost sm" href="pages.html?path='+encodeURIComponent(x.path)+'">تعديل</a>'+
+          (x.md ? '<a class="btn ghost sm" href="new.html?edit='+encodeURIComponent(x.md)+'" title="تعديل النص وإضافة الصور والرسوم التفاعلية">تعديل</a>'+
+                  '<a class="btn ghost sm" href="pages.html?path='+encodeURIComponent(x.path)+'" title="تعديل شكل الصفحة المبنية (يُستبدل عند تحديث ملف Markdown)">الصفحة</a>'
+               : '<a class="btn ghost sm" href="pages.html?path='+encodeURIComponent(x.path)+'">تعديل</a>')+
           '<button class="btn danger sm" data-del="'+esc(x.path)+'">حذف</button></td></tr>';
     }).join('') : '<tr><td colspan="5" class="muted">لا توجد مقالات.</td></tr>';
   }

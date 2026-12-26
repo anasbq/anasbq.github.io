@@ -326,12 +326,190 @@
     });
   }
   function imageName(file, type){
-    var base = (file.name || 'image').replace(/\.[^.]+$/,'').toLowerCase()
+    var fname = file.name || 'image.png';
+    var base = fname.replace(/\.[^.]+$/,'').toLowerCase()
       .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'image';
-    var ext = type==='image/jpeg' ? 'jpg' : (file.name.split('.').pop() || 'jpg').toLowerCase();
+    var ext = type==='image/jpeg' ? 'jpg' : ((fname.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g,'') || 'png');
     var d = new Date();
     return 'images/'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+
       Math.random().toString(36).slice(2,6)+'-'+base+'.'+ext;
+  }
+
+  /* ---------- images and interactive embeds (shared by the editors) ---------- */
+  var MAX_IMG = 15*1024*1024, MAX_EMBED = 3*1024*1024;
+  function isImage(f){ return /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|svg|avif)$/i.test(f.name||''); }
+  function isHtmlFile(f){ return /\.html?$/i.test(f.name||'') || f.type==='text/html'; }
+  function hasFiles(e){ var t = e.dataTransfer && e.dataTransfer.types; return !!t && [].indexOf.call(t,'Files') > -1; }
+  /* files from a paste (screenshots arrive as clipboard items, not always as .files) */
+  function clipFiles(cd){
+    var out = [];
+    if(cd && cd.files && cd.files.length) out = [].slice.call(cd.files);
+    else if(cd && cd.items) [].forEach.call(cd.items, function(it){ if(it.kind==='file'){ var f = it.getAsFile(); if(f) out.push(f); } });
+    return out;
+  }
+
+  /* read images (shrunk to 1600px wide when large); too-big files are skipped with a message */
+  function readImages(files){
+    var ok = [];
+    [].filter.call(files, isImage).forEach(function(f){
+      if(f.size > MAX_IMG) toast('«'+(f.name||'صورة')+'» أكبر من ١٥ ميغابايت فتجاوزتها.','err'); else ok.push(f);
+    });
+    return Promise.all(ok.map(function(f){
+      return fileToBase64(f).then(function(x){
+        var type = x.type || 'image/png';
+        return { path:imageName(f,type), base64:x.base64, type:type, name:f.name||'image', dataUrl:'data:'+type+';base64,'+x.base64 };
+      });
+    }));
+  }
+  /* one commit that publishes the images (they go live with the next site build) */
+  function uploadImages(list){
+    if(!list.length) return Promise.resolve(list);
+    return commit(function(){ return list.map(function(u){ return { path:u.path, base64:u.base64 }; }); },
+      'رفع صور: '+list.map(function(u){ return u.path; }).join(', ')).then(function(){ return list; });
+  }
+
+  function slugOf(name){
+    return String(name||'embed').replace(/\.html?$/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'embed';
+  }
+  function titleOf(html, fallback){
+    var m = String(html).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    var t = m ? m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim() : '';
+    t = t.replace(/\s*:\s*رسم تفاعلي\s*$/,'').replace(/\s*\|\s*أنس بلغيث\s*$/,'');
+    return t || fallback;
+  }
+  /* an embed is an iframe of embeds/<name>.html that grows to fit its content (same origin, so the page can read its height) */
+  var EMBED_RESIZE = "var d=this.contentDocument,f=this;if(d)if(d.body){var r=function(){f.style.height=d.body.offsetHeight+'px'};r();if(window.ResizeObserver)new ResizeObserver(r).observe(d.body)}";
+  function embedFigure(src, title, slug){
+    return '<figure data-embed="'+esc(slug)+'" data-title="'+esc(title)+'" style="margin: 0;">'+
+      '<iframe src="'+esc(src)+'" title="'+esc(title)+'" loading="lazy" style="width: 100%; height: 560px; border: 0; display: block;" onload="'+EMBED_RESIZE+'"></iframe></figure>';
+  }
+  function listEmbeds(){
+    return head().then(function(h){ return tree(h.sha); }).then(function(t){
+      return t.filter(function(f){ return f.type==='blob' && /^embeds\/[^\/]+\.html$/.test(f.path); })
+        .map(function(f){ return { path:f.path, slug:f.path.slice(7,-5), size:f.size }; })
+        .sort(function(a,b){ return a.slug.localeCompare(b.slug); });
+    });
+  }
+  function wrapDoc(html, title){
+    if(/<html[\s>]/i.test(html)) return html;
+    return '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+      '<title>'+esc(title)+'</title>\n<style>html,body{margin:0;background:transparent}body{padding:4px}</style>\n</head>\n<body>\n'+html+'\n</body>\n</html>\n';
+  }
+  /* upload interactive figures (.html files) into embeds/; taken = slugs already used */
+  function uploadEmbeds(files, taken){
+    files = [].filter.call(files, isHtmlFile);
+    var used = {}; (taken||[]).forEach(function(x){ used[x] = 1; });
+    return Promise.all(files.map(function(f){
+      if(f.size > MAX_EMBED) return Promise.reject(new Error('«'+f.name+'» أكبر من ٣ ميغابايت.'));
+      return new Promise(function(res, rej){
+        var fr = new FileReader();
+        fr.onerror = function(){ rej(new Error('تعذّرت قراءة «'+f.name+'».')); };
+        fr.onload = function(){ res({ f:f, html:String(fr.result) }); };
+        fr.readAsText(f);
+      });
+    })).then(function(items){
+      return items.map(function(x){
+        if(!/<(html|body|div|svg|script|style)[\s>]/i.test(x.html)) throw new Error('«'+x.f.name+'» لا يبدو ملف HTML صالحاً.');
+        var base = slugOf(x.f.name), slug = base, n = 2;
+        while(used[slug]) slug = base+'-'+(n++);
+        used[slug] = 1;
+        var title = titleOf(x.html, slug);
+        return { path:'embeds/'+slug+'.html', slug:slug, title:title, html:wrapDoc(x.html, title) };
+      });
+    }).then(function(list){
+      if(!list.length) return list;
+      return commit(function(){ return list.map(function(u){ return { path:u.path, content:u.html }; }); },
+        'رفع رسم تفاعلي: '+list.map(function(u){ return u.path; }).join(', ')).then(function(){ return list; });
+    });
+  }
+
+  /* the picker: choose a figure from embeds/ (with a live preview) or drop a new .html file */
+  function pickEmbed(){
+    return new Promise(function(resolve){
+      var prevFocus = document.activeElement, items = [], chosen = null, done = false;
+      var ov = document.createElement('div');
+      ov.className = 'adm-modal'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','إضافة رسم تفاعلي');
+      ov.innerHTML = '<div class="adm-dlg">'+
+        '<div class="adm-dlg-h"><h2>إضافة رسم تفاعلي</h2><button type="button" class="btn ghost sm" data-x>إغلاق</button></div>'+
+        '<label class="adm-drop" data-drop tabindex="0"><strong>اسحب ملف الرسم (HTML) إلى هنا أو اضغط للاختيار من جهازك</strong>'+
+          '<span class="muted">يُرفع إلى مجلد embeds ويُضاف إلى القائمة مباشرة</span><input type="file" accept=".html,.htm,text/html" multiple hidden></label>'+
+        '<div class="adm-dlg-b"><div class="adm-col"><input type="search" placeholder="ابحث بالاسم…" aria-label="بحث في الرسوم"><div class="adm-list" data-list><p class="muted">جارٍ التحميل…</p></div></div>'+
+        '<div class="adm-prev" data-prev><p class="muted">اختر رسماً من القائمة لمعاينته.</p></div></div>'+
+        '<div class="adm-dlg-f"><button type="button" class="btn" data-ok disabled>إدراج في الصفحة</button><button type="button" class="btn ghost" data-x>إلغاء</button></div></div>';
+      document.body.appendChild(ov);
+      var q = function(s){ return ov.querySelector(s); };
+      var list = q('[data-list]'), prev = q('[data-prev]'), ok = q('[data-ok]'), drop = q('[data-drop]'), fileIn = q('input[type=file]'), search = q('input[type=search]');
+
+      function close(val){
+        if(done) return; done = true;
+        document.removeEventListener('keydown', onKey, true); ov.remove();
+        if(prevFocus && prevFocus.focus) try{ prevFocus.focus(); }catch(e){}
+        resolve(val || null);
+      }
+      function onKey(e){
+        if(e.key==='Escape'){ e.preventDefault(); close(null); return; }
+        if(e.key==='Tab'){
+          var f = [].filter.call(ov.querySelectorAll('button,input,[tabindex="0"],iframe'), function(x){ return !x.disabled && x.type!=='file' && x.offsetParent!==null; });
+          if(!f.length) return;
+          var i = f.indexOf(document.activeElement);
+          if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+          else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+        }
+      }
+      document.addEventListener('keydown', onKey, true);
+      [].forEach.call(ov.querySelectorAll('[data-x]'), function(b){ b.addEventListener('click', function(){ close(null); }); });
+      ov.addEventListener('mousedown', function(e){ if(e.target===ov) close(null); });
+      ok.addEventListener('click', function(){ if(chosen) close({ path:chosen.path, slug:chosen.slug, title:chosen.title || chosen.slug }); });
+
+      function show(){
+        var term = search.value.trim().toLowerCase();
+        var shown = items.filter(function(x){ return !term || (x.slug+' '+(x.title||'')).toLowerCase().indexOf(term) > -1; });
+        list.innerHTML = shown.length ? shown.map(function(x){
+          return '<button type="button" class="adm-item'+(chosen && chosen.path===x.path?' on':'')+'" data-p="'+esc(x.path)+'"><span>'+esc(x.title || x.slug)+'</span><small>'+esc(x.slug)+'</small></button>';
+        }).join('') : '<p class="muted">'+(items.length ? 'لا نتائج.' : 'لا توجد رسوم بعد. ارفع ملفاً من الأعلى.')+'</p>';
+      }
+      function choose(x){
+        chosen = x; ok.disabled = false; show();
+        var fr = document.createElement('iframe');
+        fr.title = 'معاينة: '+(x.title || x.slug); fr.setAttribute('sandbox','allow-scripts');
+        if(x.html) fr.srcdoc = x.html; else fr.src = SITE+'/'+enc(x.path);
+        prev.innerHTML = ''; prev.appendChild(fr);
+      }
+      list.addEventListener('click', function(e){
+        var b = e.target.closest('.adm-item'); if(!b) return;
+        choose(items.filter(function(x){ return x.path===b.getAttribute('data-p'); })[0]);
+      });
+      list.addEventListener('dblclick', function(e){ if(e.target.closest('.adm-item') && chosen) ok.click(); });
+      search.addEventListener('input', show);
+
+      function add(files){
+        if(!ls.get(KEYS.gh)){ toast('لرفع رسم جديد أضف مفتاح GitHub من الإعدادات.','err'); return; }
+        var html = [].filter.call(files, isHtmlFile);
+        if(!html.length){ toast('اختر ملف HTML للرسم التفاعلي.','err'); return; }
+        drop.classList.add('busy'); toast('جارٍ رفع الرسم…');
+        uploadEmbeds(html, items.map(function(x){ return x.slug; })).then(function(up){
+          up.forEach(function(u){ items.push({ path:u.path, slug:u.slug, title:u.title, html:u.html }); });
+          items.sort(function(a,b){ return a.slug.localeCompare(b.slug); });
+          if(up.length) choose(items.filter(function(x){ return x.path===up[0].path; })[0]);
+          toast('رُفع الرسم. يصبح متاحاً على الموقع بعد دقيقة أو دقيقتين، وتراه هنا الآن.');
+        }).catch(function(e){ toast(e.message,'err'); }).then(function(){ drop.classList.remove('busy'); });
+      }
+      fileIn.addEventListener('change', function(){ add(this.files); this.value = ''; });
+      drop.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); fileIn.click(); } });
+      ['dragenter','dragover'].forEach(function(ev){ ov.addEventListener(ev, function(e){ e.preventDefault(); if(hasFiles(e)) drop.classList.add('over'); }); });
+      ['dragleave','drop'].forEach(function(ev){ ov.addEventListener(ev, function(e){ e.preventDefault(); if(ev==='drop' || e.target===drop) drop.classList.remove('over'); }); });
+      ov.addEventListener('drop', function(e){ if(e.dataTransfer && e.dataTransfer.files.length) add(e.dataTransfer.files); });
+
+      listEmbeds().then(function(l){
+        items = l; show();
+        l.forEach(function(x){
+          fetch(SITE+'/'+enc(x.path), { cache:'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+            if(t && !x.title){ x.title = titleOf(t, x.slug); if(!done) show(); }
+          }).catch(function(){});
+        });
+      }).catch(function(e){ list.innerHTML = '<p class="muted">'+esc(e.message)+'</p>'; });
+      setTimeout(function(){ search.focus(); }, 30);
+    });
   }
 
   window.Admin = {
@@ -340,6 +518,9 @@
     gh:gh, head:head, raw:raw, exists:exists, tree:tree, commit:commit, enc:enc,
     homeOf:homeOf, feedOf:feedOf, langOf:langOf, cardHref:cardHref,
     removeCard:removeCard, removeFeedItem:removeFeedItem, relFrom:relFrom,
-    fileToBase64:fileToBase64, imageName:imageName
+    fileToBase64:fileToBase64, imageName:imageName,
+    isImage:isImage, isHtmlFile:isHtmlFile, hasFiles:hasFiles, clipFiles:clipFiles,
+    readImages:readImages, uploadImages:uploadImages,
+    listEmbeds:listEmbeds, uploadEmbeds:uploadEmbeds, pickEmbed:pickEmbed, embedFigure:embedFigure, titleOf:titleOf, slugOf:slugOf
   };
 })();

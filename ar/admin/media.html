@@ -31,6 +31,11 @@
   <input type="file" id="files" accept="image/*" multiple hidden>
 
   <div class="gallery" id="gallery"><p class="muted">جارٍ التحميل…</p></div>
+
+  <h2 class="adm-h1" style="font-size:22px;margin-top:36px;">الرسوم التفاعلية</h2>
+  <p class="adm-lead">ملفات HTML في مجلد <code dir="ltr">embeds/</code>. لا تظهر في الموقع وحدها؛ تُدرجها داخل مقالة بزر «+ رسم تفاعلي» في المحرر، أو تنسخ سطرها من هنا. اسحب ملف HTML إلى هنا لرفعه.</p>
+  <div class="drop" id="edrop" tabindex="0" style="margin-bottom:14px;">اسحب ملف HTML هنا لرفعه كرسم تفاعلي</div>
+  <div id="embeds" class="muted">جارٍ التحميل…</div>
 </div></main>
 
 <script src="admin.js"></script>
@@ -50,6 +55,54 @@
       render();
     }).catch(function(e){ $('gallery').innerHTML = '<p class="muted">'+esc(e.message)+'</p>'; });
   }
+  var embeds = [];
+  function loadEmbeds(){
+    Admin.listEmbeds().then(function(l){ embeds = l; renderEmbeds(); }).catch(function(e){ $('embeds').textContent = e.message; });
+  }
+  function renderEmbeds(){
+    $('embeds').innerHTML = embeds.length ? '<table class="adm-table" style="width:100%;border-collapse:collapse;">'+embeds.map(function(x){
+      return '<tr><td style="padding:8px 4px;" dir="ltr"><a href="'+Admin.SITE+'/'+esc(x.path)+'" target="_blank" rel="noopener">'+esc(x.path)+'</a></td>'+
+        '<td class="muted" style="white-space:nowrap;">'+(x.size?kb(x.size):'')+'</td>'+
+        '<td style="text-align:left;white-space:nowrap;"><button class="btn ghost sm" data-ecopy="'+esc(x.slug)+'">نسخ الرابط</button> '+
+        '<button class="btn danger sm" data-edel="'+esc(x.path)+'">حذف</button></td></tr>';
+    }).join('')+'</table>' : 'لا توجد رسوم تفاعلية بعد.';
+  }
+  function uploadEmb(files){
+    if(!hasToken){ Admin.toast('أضف مفتاح GitHub من الإعدادات أولاً.','err'); return; }
+    files = [].filter.call(files, Admin.isHtmlFile); if(!files.length){ Admin.toast('أفلت ملف HTML.','err'); return; }
+    Admin.toast('جارٍ رفع الرسم…');
+    Admin.uploadEmbeds(files, embeds.map(function(x){ return x.slug; })).then(function(up){
+      up.forEach(function(u){ embeds.push({ path:u.path, slug:u.slug, size:u.html.length }); });
+      embeds.sort(function(a,b){ return a.slug.localeCompare(b.slug); }); renderEmbeds();
+      Admin.toast('رُفع الرسم. يصبح متاحاً بعد بناء الموقع (دقيقة أو دقيقتين).');
+    }).catch(function(e){ Admin.toast(e.message,'err'); });
+  }
+  var edrop = $('edrop');
+  ['dragenter','dragover'].forEach(function(ev){ edrop.addEventListener(ev, function(e){ e.preventDefault(); edrop.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ edrop.addEventListener(ev, function(e){ e.preventDefault(); edrop.classList.remove('over'); }); });
+  edrop.addEventListener('drop', function(e){ uploadEmb(e.dataTransfer.files); });
+  $('embeds').addEventListener('click', function(e){
+    var c = e.target.closest('[data-ecopy]'), d = e.target.closest('[data-edel]');
+    if(c){
+      var url = Admin.SITE+'/embeds/'+c.getAttribute('data-ecopy')+'.html';
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ Admin.toast('نُسخ الرابط: '+url); })
+        .catch(function(){ prompt('انسخ الرابط:', url); });
+    }
+    if(d){
+      if(!hasToken){ Admin.toast('أضف مفتاح GitHub من الإعدادات أولاً.','err'); return; }
+      var p = d.getAttribute('data-edel');
+      if(!confirm('حذف الرسم '+p+'؟\n\nإذا كانت مقالة تعرضه فسيظهر مكانه فراغ.')) return;
+      d.disabled = true;
+      Admin.commit(function(){ return [{ path:p, remove:true }]; }, 'حذف رسم تفاعلي: '+p).then(function(){
+        embeds = embeds.filter(function(x){ return x.path!==p; }); renderEmbeds(); Admin.toast('حُذف الرسم.');
+      }).catch(function(er){ d.disabled = false; Admin.toast(er.message,'err'); });
+    }
+  });
+  /* paste a screenshot anywhere on the page, and a stray drop never navigates away */
+  document.addEventListener('paste', function(e){ var f = Admin.clipFiles(e.clipboardData).filter(Admin.isImage); if(f.length){ e.preventDefault(); upload(f); } });
+  window.addEventListener('dragover', function(e){ if(Admin.hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('drop', function(e){ if(Admin.hasFiles(e)) e.preventDefault(); });
+
   function kb(n){ return n>1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
   function render(){
     $('gallery').innerHTML = items.length ? items.map(function(x){
@@ -63,7 +116,7 @@
 
   function upload(files){
     if(!hasToken){ Admin.toast('أضف مفتاح GitHub من الإعدادات أولاً.','err'); return; }
-    files = [].filter.call(files, function(f){ return /^image\//.test(f.type); });
+    files = [].filter.call(files, Admin.isImage);
     if(!files.length) return;
     Admin.toast('جارٍ رفع '+files.length+' صورة…');
     Promise.all(files.map(function(f){
@@ -101,7 +154,7 @@
     }
   });
 
-  load();
+  load(); loadEmbeds();
 })();
 </script>
 </body>
