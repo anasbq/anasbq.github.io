@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خريطة مستويات الطاقة عند سطح شبه الموصل: رسم تفاعلي</title>
-<meta name="description" content="رسم تفاعلي لمستويات الطاقة عند سطح شبه الموصل والمعدن: مستوى فيرمي ومستوى الفراغ ودالة الشغل وطاقة التأين والألفة الإلكترونية وفجوة النقل (من ورقة أنطوان كان، 2016). إعداد أنس بلغيث.">
+<meta name="description" content="رسم تفاعلي لمستويات الطاقة عند سطح شبه الموصل والمعدن: مستوى فيرمي ومستوى الفراغ ودالة الشغل وطاقة التأين والألفة الإلكترونية وفجوة النقل.">
 <link rel="canonical" href="https://anasbq.github.io/embeds/energy-levels-map.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
@@ -72,8 +71,6 @@
     <div class="ctl"><label for="fe-energy-levels-map-w1ea">الألفة الإلكترونية EA</label><input id="fe-energy-levels-map-w1ea" type="range" min="2" max="4" step="0.05" value="3"><output id="fe-energy-levels-map-w1eaO"></output></div>
     <div class="ctl"><label for="fe-energy-levels-map-w1eg">فجوة النقل E<sub>G</sub></label><input id="fe-energy-levels-map-w1eg" type="range" min="1.2" max="3" step="0.05" value="2"><output id="fe-energy-levels-map-w1egO"></output></div>
     <div class="ctl"><label for="fe-energy-levels-map-w1dop">التطعيم (p ← n)</label><input id="fe-energy-levels-map-w1dop" type="range" min="0" max="1" step="0.01" value="0.5"><output id="fe-energy-levels-map-w1dopO"></output></div>
-    <label class="chk"><input id="fe-energy-levels-map-w1opt" type="checkbox"> أظهر الفجوة الضوئية E<sub>OPT</sub> (توضيحي)</label>
-    <div class="ctl" id="fe-energy-levels-map-w1ebRow" style="opacity:.4"><label for="fe-energy-levels-map-w1eb">طاقة ارتباط الإكسيتون</label><input id="fe-energy-levels-map-w1eb" type="range" min="0.1" max="0.9" step="0.05" value="0.4" disabled><output id="fe-energy-levels-map-w1ebO"></output></div>
   </div>
   <div id="fe-energy-levels-map-w1metal" hidden>
     <div class="ctl"><label for="fe-energy-levels-map-w1wfm">دالة الشغل WF</label><input id="fe-energy-levels-map-w1wfm" type="range" min="3" max="5.5" step="0.05" value="4.5"><output id="fe-energy-levels-map-w1wfmO"></output></div>
@@ -117,7 +114,6 @@ const setOn=(btns,fn)=>btns.forEach(b=>b.classList.toggle('on',fn(b)));
   const op=q=>(st.hl==='all'||st.hl===q)?1:.18;
   const X={IE:490,WF:550,EA:610};
   const EX={
-    all:'اختر كمية لتسليط الضوء عليها، أو حرّك الأشرطة.',
     IE:'طاقة التأين IE: أقل طاقة لنزع إلكترون من النظام، من VBM/HOMO إلى E_VAC. ولأن EA تُقاس من الفراغ إلى CBM فإن IE = EA + E_G.',
     EA:'الألفة الإلكترونية EA: الطاقة التي يكسبها إلكترون يسقط من مستوى الفراغ إلى أدنى مستوى فارغ، CBM/LUMO.',
     WF:'دالة الشغل WF = E_VAC − E_F: الطاقة اللازمة لنقل إلكترون من مستوى فيرمي إلى الفراغ. في شبه الموصل تقع بين EA وIE وتتحرك مع التطعيم.',
