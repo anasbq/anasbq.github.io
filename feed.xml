@@ -7,7 +7,14 @@
   <atom:link href="https://anasbq.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>مقالات علمية مبسطة عن علم المواد والحياة في المختبر، لكل مهتم بالعلم.</description>
   <language>ar</language>
-  <lastBuildDate>Sun, 01 Nov 2026 02:02:27 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 10:02:29 GMT</lastBuildDate>
+  <item>
+    <title>كيف تعمل أشباه الموصلات في الخلية الشمسية؟</title>
+    <link>https://anasbq.github.io/articles/how-do-semiconductors-work-in-a-solar-cell.html</link>
+    <guid>https://anasbq.github.io/articles/how-do-semiconductors-work-in-a-solar-cell.html</guid>
+    <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+    <description>الخلاصة: تعمل الخلية الشمسية n-i-p بفصل الإلكترون عن الفراغ بعد أن يولّدهما الضوء، ويحدث الفصل لأن مواضع مستويات الطاقة في طبقاتها الثلاث تُمرّر الإلكترونات إلى الطبقة n والفراغات إلى الطبقة p وتحجز كلاً منهما عن الجهة الأخرى، وهذه المستويات، ومنها دالة الشغل، تُعرَّف عند سطح المادة وتتغير بحالته، فهي ليست ثوابت للمادة.</description>
+  </item>
   <item>
     <title>الرصاص في الخلايا الشمسية البيروفسكايتية: بين الادعاء والدفاع</title>
     <link>https://anasbq.github.io/articles/lead-in-perovskite-solar-cells-debate.html</link>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تعمل أشباه الموصلات في الخلية الشمسية؟ | أنس بلغيث</title>
+<meta name="description" content="الخلاصة: تعمل الخلية الشمسية n-i-p بفصل الإلكترون عن الفراغ بعد أن يولّدهما الضوء، ويحدث الفصل لأن مواضع مستويات الطاقة في طبقاتها الثلاث تُمرّر الإلكترونات إلى الطبقة n والفراغات إلى الطبقة p وتحجز كلاً منهما عن الجهة الأخرى، وهذه المستويات، ومنها دالة الشغل، تُعرَّف عند سطح المادة وتتغير بحالته، فهي ليست ثوابت للمادة.">
+<meta name="author" content="أنس بلغيث">
+<link rel="canonical" href="https://anasbq.github.io/articles/how-do-semiconductors-work-in-a-solar-cell.html">
+<link rel="alternate" type="application/rss+xml" title="مقالات أنس بلغيث" href="https://anasbq.github.io/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="كيف تعمل أشباه الموصلات في الخلية الشمسية؟">
+<meta property="og:description" content="الخلاصة: تعمل الخلية الشمسية n-i-p بفصل الإلكترون عن الفراغ بعد أن يولّدهما الضوء، ويحدث الفصل لأن مواضع مستويات الطاقة في طبقاتها الثلاث تُمرّر الإلكترونات إلى الطبقة n والفراغات إلى الطبقة p وتحجز كلاً منهما عن الجهة الأخرى، وهذه المستويات، ومنها دالة الشغل، تُعرَّف عند سطح المادة وتتغير بحالته، فهي ليست ثوابت للمادة.">
+<meta property="og:url" content="https://anasbq.github.io/articles/how-do-semiconductors-work-in-a-solar-cell.html">
+<meta property="og:image" content="https://anasbq.github.io/images/me.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B1F1E;}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;}
+a{color:#235E59;text-decoration:none;}
+a:hover{color:#173F3B;text-decoration:underline;}
+::selection{background:#2F6F6A;color:#F9F7F0;}
+.ar{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;}
+.ar h1,.ar h2,.ar h3{font-family:'Noto Serif Arabic','Fraunces',serif;}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #F3F1EA;">
+
+<header dir="rtl" lang="ar" class="ar" style="position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 24px;background:#F3F1EA;border-bottom:1px solid #E4E0D3;">
+  <a href="../ar/index.html" style="font-size:15px;font-weight:600;">أنس بلغيث</a>
+  <nav style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:15px;">
+    <a href="../ar/index.html#articles" style="padding:8px 12px;">كل المقالات</a>
+    <a href="../ar/index.html#about" style="padding:8px 12px;">من أنا</a>
+    <a href="../ar/index.html#contact" style="padding:8px 12px;">تواصل معي</a>
+  </nav>
+</header>
+
+<article class="ar" dir="rtl" lang="ar" style="padding: clamp(48px,8vw,96px) 24px; display: flex; justify-content: center;">
+  <div style="max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 20px; text-align: right;">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.02em; color: #2F6F6A;">ديسمبر 2026</div>
+    <h1 style="margin: 0; font-size: clamp(28px,4.5vw,42px); line-height: 1.35; color: #1B1F1E;">كيف تعمل أشباه الموصلات في الخلية الشمسية؟</h1>
+    <p style="margin:0;font-size:19px;line-height:1.8;color:#52534C;">الخلاصة: تعمل الخلية الشمسية n-i-p بفصل الإلكترون عن الفراغ بعد أن يولّدهما الضوء، ويحدث الفصل لأن مواضع مستويات الطاقة في طبقاتها الثلاث تُمرّر الإلكترونات إلى الطبقة n والفراغات إلى الطبقة p وتحجز كلاً منهما عن الجهة الأخرى، وهذه المستويات، ومنها دالة الشغل، تُعرَّف عند سطح المادة وتتغير بحالته، فهي ليست ثوابت للمادة.</p>
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">عندما كنت أدرس مادة الإلكترونيات وفي قسم تقنية الخلايا الشمسية، وعندما المحاضر كان يخبرنا عن الطبقات الثلاثة الموجودة في الخلية الشمسية وكل منها لها وظيفتها مثلاً إحدى الطبقات تفصل الإلكترونات عن الفراغات، وطبقة تفصل الفراغات عن الإلكترونات، في وقتها تخيلت الموضوع أن داخل هذه المواد مثل المضخات أو الحساسات التي تعرف ما الذي تريد فصله عن الآخر... لكن هذا كان تفكيري حتى دخلت الماجستير وتعمقت في الخلايا الشمسية واكتشفت أن الموضوع أعمق مما كنت أظن، وهذه المقالة تحاول شرح هذه الآلية الجميلة في الخلية الشمسية.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">ربما نعرف أنه  حين يضرب الضوء مادة شبه موصلة يصنع لنا شيئين في اللحظة نفسها؛ إلكتروناً حراً، وفراغ، أي مكاناً فارغاً تركه الإلكترون وراءه، وإن تُركا بجانب بعضهما فسيلتقيان مباشرةً، وتتحول طاقة الشمس كلها إلى حرارة لا أكثر. شغل الخلية الشمسية كله هو أن تفصل الإلكترون إلى جهة، والفراغ إلى الجهة المقابلة، قبل أن يلتقيا. وتتحول إلى طاقة كهربائية.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">والمدهش أن هذا يحدث بلا أي جزء متحرك، لا بوابات ولا محركات مثل ما كنت أظن، فقط ترتيب ثلاث طبقات ومستويات طاقة، وإن كنت قد قرأت مقالتي السابقة <a href="https://anasbq.github.io/articles/solid_state_article.html">&quot;كيف تلتقي الفيزياء والكيمياء في المادة الصلبة&quot;</a> ستعرف ما اعنيه بمستويات الطاقة.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">في هذه المقالة سأشرح كيف تستقبل الطبقة n الإلكترونات وترفض الفراغات، وكيف تفعل الطبقة p العكس تماماً، ربما تحتاج إلى خلفية فيزيائية وكيميائية بسيطة لفهم الموضوع. وقد استعرتُ لغة الشرح من ورقة قصيرة جداً أربع صفحات لأنطوان كان (Antoine Kahn) عن &quot;مستوى فيرمي ودالة الشغل ومستوى الفراغ&quot;، وهي من الأوراق الجميلة التي ترتب الأفكار.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">في شبه الموصل (Semiconductor) تتوزع طاقات الإلكترونات على نطاقات (Bands)، يفصل بينها مدى طاقي لا توجد فيه حالات يسمى مستوى فيرمي (Fermi level). النطاق الممتلئ بالإلكترونات هو نطاق التكافؤ (Valence Band)، وفوقه نطاق فارغ اسمه نطاق التوصيل (Conduction Band). وفرق الطقة بينهما هو فجوة الطاقة (Energy Gap, E<sub>G</sub>).</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">إذا امتصت المادة الشبه موصلة فوتوناً طاقته أكبر من فجوة الطاقة ارتفع إلكترون من نطاق التكافؤ إلى نطاق التوصيل، وبقيت في نطاق التكافؤ حالة فارغة تُسمّى الفراغ (Hole). ويكون الفراغ حامل شحنة موجب ويتحرك، ولذلك كل فوتون مُمتَص يصنع زوجاً من إلكترون وفراغ.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">إذا كان الفوتون الممتص طاقته أقل من فجوة الطاقة لا يرفع إلكتروناً، فتبدو المادة شفافة له (في الصورة المثالية؛ ففي المواد الحقيقية يحدث امتصاص ضعيف عبر العيوب). الطاقة الزائدة عن فجوة الطاقة تتحول إلى حرارة بعد لحظات من الامتصاص.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">لذلك يوجد توازن؛ فجوة واسعة تُهمل فوتونات كثيرة، وفجوة ضيقة تُهدر طاقة أكبر لكل فوتون وتتحول إلى حرارة. وفجوة السيليكون نحو 1.1 eV، .</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">إن بقي الإلكترون والفجوة قريبين التقيا وهذه الحالة تسمى (Recombination)، وبسببها تضيع الطاقة، وتعمل الخلية في سُحب الإلكترون إلى قطب والفجوة إلى القطب الآخر قبل ذلك قبل الالتقاء، وما يوجّههما هو مواضع مستويات الطاقة، وهذا ما سأشرحه بشكل أعمق.</p>
+
+    <h3 style="margin:8px 0 0;font-size:20px;line-height:1.5;color:#1B1F1E;"><strong> مفاهيم مهمة</strong></h3>
+
+    <figure style="margin:8px 0;display:flex;flex-direction:column;gap:8px;"><img src="https://drive.google.com/file/d/1SSN-MRCoq1s5Ti6Up00mQVtnF2qOkQ2z/view?usp=sharing" alt="مستويات الطاقة الإلكترونية في المادة الصلبة مثل مستوى فيرمي، ومستوى الفراغ، ودالة الشغل، وطاقة التأين، أو الألفة الإلكترونية." loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid #E4E0D3;"><figcaption style="font-size:14px;line-height:1.7;color:#7A7B70;text-align:center;">مستويات الطاقة الإلكترونية في المادة الصلبة مثل مستوى فيرمي، ومستوى الفراغ، ودالة الشغل، وطاقة التأين، أو الألفة الإلكترونية.</figcaption></figure>
+
+    <ol style="margin:0;padding-inline-start:24px;font-size:17px;line-height:1.9;color:#33342F;display:flex;flex-direction:column;gap:6px;"><li>مستوى الفراغ E<sub>VAC</sub> (Vacuum Level)</li></ol>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">طاقة إلكترون ساكن على بعد بضعة نانومترات خارج سطح المادة، أي بلا طاقة حركية بالنسبة للمادة، هو يتأثر بطبيعة السطح.</p>
+
+    <ol style="margin:0;padding-inline-start:24px;font-size:17px;line-height:1.9;color:#33342F;display:flex;flex-direction:column;gap:6px;"><li>CBM وVBM</li></ol>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">CBM أدنى نقطة في نطاق التوصيل و VBM أعلى نقطة في نطاق التكافؤ. وفي أشباه الموصلات العضوية يقابلهما المداران LUMO وHOMO.</p>
+
+    <ol style="margin:0;padding-inline-start:24px;font-size:17px;line-height:1.9;color:#33342F;display:flex;flex-direction:column;gap:6px;"><li>فجوة النقل E<sub>G</sub> (Energy Gap)</li></ol>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">الفرق الطاقي بين المستويين السابقين CBM وVBM.</p>
+
+    <ol style="margin:0;padding-inline-start:24px;font-size:17px;line-height:1.9;color:#33342F;display:flex;flex-direction:column;gap:6px;"><li>طاقة التأين IE (Ionization Energy)</li></ol>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">المسافة من VBM إلى E<sub>VAC</sub>: أقل طاقة لازمة لنزع إلكترون من المادة.</p>
+
+    <ol style="margin:0;padding-inline-start:24px;font-size:17px;line-height:1.9;color:#33342F;display:flex;flex-direction:column;gap:6px;"><li>الألفة الإلكترونية EA (Electron Affinity)</li></ol>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">المسافة من E<sub>VAC</sub> إلى CBM: الطاقة التي يكسبها إلكترون يسقط من الفراغ إلى أدنى مستوى فارغ.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">مستوى فيرمي E<sub>F</sub> (Fermi Level)</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">هو الحدّ بين الحالات الممتلئة والفارغة في شبه موصل  يقع داخل فجوة الطاقة.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">دالة الشغل WF = E<sub>VAC</sub> − E<sub>F</sub> (Work Function)</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">الطاقة اللازمة لنقل إلكترون من E<sub>F</sub> في عمق المادة إلى E<sub>VAC</sub> خارج السطح.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">مع العلم أن EA في أشباه الموصلات تتراوح بين 2 و4 eV، وIE بين 4.5 و6.5 eV. وفي المعدن حيث يقع EF داخل النطاق تتساوى IE وEA وWF. أما في شبه الموصل فدالة الشغل، بتعبير  أنطوان كان قيمة &quot;إحصائية&quot; تقع بين IE وEA، وتعتمد على كثافة الحالات ودرجة الحرارة وكثافة الحاملات وتركيز التطعيم.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;"><strong>### شبه الموصل والتطعيمات (Doping)</strong></p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">شبه الموصل النقي فيه حاملات قليلة؛ ومعنى الحاملات هنا: أي الجسيمات القادرة على نقل التيار الكهربائي بحركتها داخل المادة. وفي شبه الموصل نوعان إما يكون حامل للإلكترونات في نطاق التوصيل، أو الفراغات (Holes) في نطاق التكافؤ كما ذكرنا سابقاً.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">لزيادتها نُدخل بنسب ضئيلة ذرات غريبة تسمى مطعِّمات (Dopants)، وهناك نوعان إما يكون المطعِّم المانح (Donor) يعطي إلكتروناً لنطاق التوصيل، فتصير المادة من النوع n وحاملاتها الغالبة إلكترونات. أو المطعِّم المستقبِل (Acceptor) يلتقط إلكتروناً من نطاق التكافؤ، فتصير المادة من النوع p وحاملاتها الغالبة فجوات. وتبقى المادة متعادلة كهربائياً في الحالتين، لأن شحنة المطعِّم المتأيّن تعادل شحنة الحاملات.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">في التطعيم يتحرك E<sub>F</sub> ,يقترب من CBM في النوع n ومن VBM في النوع p. ولأن IE وEA تحددهما حافتا النطاقين بالنسبة للفراغ، فإن تحريك E<sub>F</sub> يغيّر WF وهذه الجملة هي ما تحتاجه بقية المقالة.</p>
+
+    <h3 style="margin:8px 0 0;font-size:20px;line-height:1.5;color:#1B1F1E;"><strong>الخلية الشمسية n-i-p</strong></h3>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">تتكوّن الخلية من ثلاث طبقات تُسمّى بترتيب بنائها: الطبقة n ثم الطبقة i ثم الطبقة p. الطبقة i هي الممتصّة للضوء؛ سميكة نسبياً وفيها تُولَّد معظم الأزواج وهذه الطبقة تكون مثل البيروفسكايت أو السيليكون. أما n وp فتجمعان الإلكترونات والفجوات على التوالي، وتُصنعان عادة من مواد ذات فجوة واسعة لا تمتص الضوء المرئي. ومن الأمثلة الشائعة في خلايا البيروفسكايت، تستخدم أكاسيد معدنية مثل TiO<sub>2</sub> وSnO<sub>2</sub> للطبقة n، ومواد عضوية مثل Spiro-OMeTAD للطبقة p، ويدخل الضوء في كثير من التصاميم من جهة n.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">القاعدة هنا في الخلية الشمسية هي يجب أن يتساوى E<sub>F</sub> في الخلية كلها. لكل مادة E<sub>F</sub> مختلف قبل التلامس، فإذا تلامست الطبقات انتقلت الشحنة بينها حتى يتساوى، ولا يتساوى إلا إذا انحنى E<sub>VAC</sub> المحلي ومعه حافتا النطاقين CBM وVBM.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">إذا كانت الطبقة i متأينة بالكامل وبلا شحنة صافية، وبلا ثنائيات قطب عند الواجهات، فالنطاقات تنحدر انحداراً مستقيماً عبرها، وارتفاع الانحدار هو فرق دالتي الشغل: V<sub>bi</sub> = WF<sub>p</sub> − WF<sub>n</sub>، ويسمّى الجهد المدمج (Built-in Potential). هذا مجال كهربائي مبني في الخلية، يدفع الإلكترونات نحو n والفجوات نحو p. ومنه نفهم لماذا تهمّ دالتا الشغل: فرقهما هو ما يعطي الاتجاه.</p>
+
+    <h3 style="margin:8px 0 0;font-size:20px;line-height:1.5;color:#1B1F1E;"><strong>كيف تقبل n الإلكترون وترفض الفجوة؟</strong></h3>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">تحتاج الخلية إلى تماس انتقائي (Selective Contact)، أي طبقة تمرّر نوعاً واحداً من الحاملات وتعيق الآخر. ويظهر ذلك في مخطط الطاقة هكذا:</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">الإلكترون يدخل n إذا لم يجد حاجزاً؛ أي إذا كان CBM في n بمستوى CBM الطبقة i أو أخفض منه. وإذا كان أعلى منه ظهر عائق لحركة الإلكترون. الفراغات لا تنتقل إلى n لأن VBM فيها أخفض منه في i (أي IE أكبر)، وطاقة الفجوة تزداد بالاتجاه المعاكس لطاقة الإلكترون، ولكي تدخل تحتاج طاقة لا تملكها. وفي p العكس؛ VBM قريب من نظيره في i فتمرّ الفجوة، وCBM مرتفع فيحجز الإلكترون.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">وهذا نموذج مبسّط للخلية فوتونات تولّد أزواجاً في الطبقة الوسطى، فتذهب الإلكترونات إلى n ثم تعبر الدارة الخارجية عبر المصباح لتلتقي بالفراغات عند القطب الأيمن.</p>
+
+    <p style="margin:0;font-size:17px;line-height:1.9;color:#33342F;">كل ما سبق افترض أن لكل مادة IE وEA وWF ولكن هذه الكميات تعتمد بحساسية على بنية السطح ومورفولوجيته وتركيبه الكيميائي، فقد يغيّر قدر ضئيل من الملوثات على سطح الشبه الموصل دالة الشغل وموضع مستوى الفراغ بجزء كبير من الإلكترون فولت، وهذا ما نعانيه في عمل الخلايا الشمسية ويجب أن نكون حذيرين جداً لدرجو نعملها في غرف نظيفة جداً (Clean Room) ومانعه للغبار أحد الملوثات ونلبس ملابس مخصصه مثل الصورة بالأسفل.</p>
+  </div>
+</article>
+
+<footer style="padding: 32px 24px; display: flex; justify-content: center;">
+  <a href="../ar/index.html#articles" class="ar" dir="rtl" style="font-size: 14px; font-weight: 600;">→ العودة إلى كل المقالات</a>
+</footer>
+
+</div>
+<script src="../assets/toc.js" defer></script>
+<script data-goatcounter="https://anasbq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
