@@ -311,6 +311,6 @@ ar ? '  <a href="'+home+'#articles" class="ar" dir="rtl" style="font-size: 14px;
     monthLabel:monthLabel, articlePath:articlePath, articleHtml:articleHtml,
     cardHtml:cardHtml, addCard:addCard, upsertCard:upsertCard,
     addFeedItem:addFeedItem, upsertFeedItem:upsertFeedItem,
-    sourcePath:sourcePath, sourceMd:sourceMd
+    sourcePath:sourcePath, sourceMd:sourceMd, yamlStr:yamlStr
   };
 });
