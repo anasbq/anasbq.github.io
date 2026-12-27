@@ -68,7 +68,7 @@ status: published
 
 لزيادة قدرة الحاملات نُدخل بنسب ضئيلة ذرات غريبة تسمى مطعِّمات (Dopants)، وهناك نوعان إما يكون المطعِّم المانح (Donor) يعطي إلكتروناً لنطاق التوصيل، فتصير المادة من النوع n وحاملاتها الغالبة إلكترونات. أو المطعِّم المستقبِل (Acceptor) يلتقط إلكتروناً من نطاق التكافؤ، فتصير المادة من النوع p وحاملاتها الغالبة فراغات. وتبقى المادة متعادلة كهربائياً في الحالتين، لأن شحنة المطعِّم المتأيّن تعادل شحنة الحاملات.
 
-في التطعيم يتحرك E~F~ بحيث يقترب من CBM في النوع n ومن VBM في النوع p. ولأن IE وEA تحددهما حافتا النطاقين بالنسبة للفراغ، فإن تحريك E~F~ يغيّر WF وهذه الجملة هي ما تحتاجه بقية المقالة.
+في التطعيم يتحرك E~F~ بحيث يقترب من CBM في النوع n ومن VBM في النوع p. ولأن IE وEA تحددهما حافتا النطاقين بالنسبة E~VAC~، فإن تحريك E~F~ يغيّر WF وهذه الجملة هي ما تحتاجه بقية المقالة.
 
 
 <figure data-embed="doping-n-p" data-title="التطعيم: من p إلى n" style="margin: 0;"><iframe src="/embeds/doping-n-p.html" title="التطعيم: من p إلى n" loading="lazy" style="width: 100%; height: 560px; border: 0; display: block;" onload="var d=this.contentDocument,f=this;if(d)if(d.body){var r=function(){f.style.height=d.body.offsetHeight+'px'};r();if(window.ResizeObserver)new ResizeObserver(r).observe(d.body)}"></iframe></figure>
