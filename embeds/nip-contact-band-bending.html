@@ -113,7 +113,7 @@ function va(x,ya,yb,c,w){
     }
     svg.innerHTML=h;
     const full=u>.95;
-    stats($('fe-nip-contact-band-bending-w3stats'),[['WF للطبقة n (eV)',f2(N.wf)],['WF للطبقة p (eV)',f2(P.wf)],['الجهد المدمج V_bi (eV)',full?f2(P.wf-N.wf):'—']]);
+    stats($('fe-nip-contact-band-bending-w3stats'),[['WF للطبقة n (eV)',f2(N.wf)],['WF للطبقة p (eV)',f2(P.wf)],['الجهد المدمج Vbi (eV)',full?f2(P.wf-N.wf):'—']]);
     $('fe-nip-contact-band-bending-w3uO').textContent=Math.round(u*100)+'%';
     $('fe-nip-contact-band-bending-w3ex').textContent=u<.05?'قبل التلامس: لكل مادة مستوى فيرمي خاص بها (الخط الأخضر). مستوى فيرمي  n أعلى (دالة شغل صغيرة) ومستوى فيرمي p أدنى (دالة شغل كبيرة). الخط الرمادي المتقطع مستوى الفراغ المشترك افتراضاً.':
       !full?'أثناء التقارب: مستويات فيرمي تتساوى تدريجياً، فتتحرك الطبقات بالنسبة لبعضها وتنحني النطاقات في الطبقة الوسطى.':
