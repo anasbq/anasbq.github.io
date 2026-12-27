@@ -62,7 +62,7 @@ status: published
 <figure data-embed="nip-contact-band-bending" data-title="تلامس طبقات n-i-p وانحناء النطاقات" style="margin: 0;"><iframe src="/embeds/nip-contact-band-bending.html" title="تلامس طبقات n-i-p وانحناء النطاقات" loading="lazy" style="width: 100%; height: 560px; border: 0; display: block;" onload="var d=this.contentDocument,f=this;if(d)if(d.body){var r=function(){f.style.height=d.body.offsetHeight+'px'};r();if(window.ResizeObserver)new ResizeObserver(r).observe(d.body)}"></iframe></figure>
 
 
-### المواد الشبه الموصلة والتطعيمات (Doping)
+### ** المواد الشبه الموصلة والتطعيمات (Doping)**
 
 شبه الموصل النقي فيه حاملات قليلة؛ ومعنى الحاملات هنا: أي الجسيمات القادرة على نقل الشحنات بحركتها داخل المادة. وفي شبه الموصل نوعان إما يكون حامل للإلكترونات في نطاق التوصيل، أو الفراغات (Holes) في نطاق التكافؤ كما ذكرنا سابقاً.
 
@@ -75,7 +75,7 @@ status: published
 
 
 
- **### كيف تقبل n الإلكترون وترفض الفراغ؟**
+### ** كيف تقبل n الإلكترون وترفض الفراغ؟**
 
 تحتاج الخلية إلى تماس انتقائي (Selective Contact)، أي طبقة تمرّر نوعاً واحداً من الحاملات وتعيق الآخر. ويظهر ذلك في مخطط الطاقة هكذا:
 
@@ -94,3 +94,6 @@ status: published
 1.  Kahn, A. (2016). Fermi level, work function and vacuum level. Materials Horizons, 3, 7–10. doi.org/10.1039/c5mh00160a
 
 2. Sze, S. M. and Ng, K. K., Physics of Semiconductor Devices, 3rd ed., Wiley.
+
+
+توضيح: أُستخدم الذكاء الاصطناعي في عمل الرسومات التفاعلية والتصحيح اللغوي.
