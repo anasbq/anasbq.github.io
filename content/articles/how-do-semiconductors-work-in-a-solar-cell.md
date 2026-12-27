@@ -62,11 +62,7 @@ status: published
 <figure data-embed="nip-contact-band-bending" data-title="تلامس طبقات n-i-p وانحناء النطاقات" style="margin: 0;"><iframe src="/embeds/nip-contact-band-bending.html" title="تلامس طبقات n-i-p وانحناء النطاقات" loading="lazy" style="width: 100%; height: 560px; border: 0; display: block;" onload="var d=this.contentDocument,f=this;if(d)if(d.body){var r=function(){f.style.height=d.body.offsetHeight+'px'};r();if(window.ResizeObserver)new ResizeObserver(r).observe(d.body)}"></iframe></figure>
 
 
-
-
-### ** المواد الشبه الموصلة والتطعيمات (Doping)**
-
-
+### المواد الشبه الموصلة والتطعيمات (Doping)
 
 شبه الموصل النقي فيه حاملات قليلة؛ ومعنى الحاملات هنا: أي الجسيمات القادرة على نقل الشحنات بحركتها داخل المادة. وفي شبه الموصل نوعان إما يكون حامل للإلكترونات في نطاق التوصيل، أو الفراغات (Holes) في نطاق التكافؤ كما ذكرنا سابقاً.
 
