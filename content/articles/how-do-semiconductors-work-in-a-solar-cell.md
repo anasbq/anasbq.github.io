@@ -42,7 +42,7 @@ status: published
 ![شكل 1: مستويات الطاقة في المادة الصلبة: مستوى فيرمي، ومستوى الفراغ، ودالة الشغل، وطاقة التأين، أو الألفة الإلكترونية. تكمن أهميتها في التحكم في سلوك الأجهزة والتطبيقات (1).](/images/20261227-86pr-m-c5mh00160a-ga.png)
 
 
-مع العلم أن EA في أشباه الموصلات تتراوح بين 2 و4 eV، وIE بين 4.5 و6.5 eV. وفي المعدن حيث يقع E~F~ داخل النطاق تتساوى IE وEA وWF. أما في شبه الموصل فدالة الشغل، بتعبير  أنطوان في ورقته هي قيمة "إحصائية" تقع بين IE وEA، وتعتمد على كثافة الحالات ودرجة الحرارة وكثافة الحاملات وتركيز التطعيم. 
+مع العلم أن EA في أشباه الموصلات تتراوح بين 2 و4 eV، وIE بين 4.5 و6.5 eV. وفي المعدن حيث يقع E~F~ داخل نطاقات الطاقة وليس في الفجوة مثل أشباه الموصلات حينها تتساوى IE وEA وWF. أما في شبه الموصل فدالة الشغل، بتعبير  أنطوان في ورقته هي قيمة "إحصائية" تقع بين IE وEA، وتعتمد على كثافة الحالات ودرجة الحرارة وكثافة الحاملات وتركيز التطعيم. 
 
 
 <figure data-embed="energy-levels-map" data-title="خريطة مستويات الطاقة عند سطح شبه الموصل" style="margin: 0;"><iframe src="/embeds/energy-levels-map.html" title="خريطة مستويات الطاقة عند سطح شبه الموصل" loading="lazy" style="width: 100%; height: 560px; border: 0; display: block;" onload="var d=this.contentDocument,f=this;if(d)if(d.body){var r=function(){f.style.height=d.body.offsetHeight+'px'};r();if(window.ResizeObserver)new ResizeObserver(r).observe(d.body)}"></iframe></figure>
